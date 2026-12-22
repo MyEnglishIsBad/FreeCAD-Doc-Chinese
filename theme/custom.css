@@ -1,0 +1,89 @@
+:root {
+    --content-max-width: 940px;
+}
+
+body {
+    font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC",
+        "Hiragino Sans GB", "Source Han Sans SC", sans-serif;
+}
+
+.content main {
+    line-height: 1.85;
+}
+
+.content main h1 {
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    margin-block: 1.1em 0.8em;
+}
+
+.content main h2 {
+    margin-block: 1.8em 0.7em;
+    line-height: 1.45;
+}
+
+.content main h3 {
+    margin-block: 1.5em 0.6em;
+}
+
+.content main p,
+.content main li {
+    text-wrap: pretty;
+}
+
+.content main a {
+    text-underline-offset: 0.18em;
+}
+
+.content main blockquote {
+    margin-block: 1.2em;
+    padding: 0.55em 1em;
+    border-left: 0.32em solid var(--quote-border);
+    border-radius: 0 0.35em 0.35em 0;
+    background-color: var(--quote-bg);
+}
+
+.content main blockquote p {
+    margin-block: 0.4em;
+}
+
+.content main table {
+    display: table;
+    width: 100%;
+}
+
+.content main table th {
+    background-color: var(--table-header-bg);
+}
+
+.content main img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.1em auto 0.7em;
+    border: 1px solid var(--table-border-color);
+    border-radius: 0.5em;
+    background-color: var(--bg);
+    box-shadow: 0 0.4em 1.2em rgba(20, 40, 60, 0.1);
+}
+
+.content main code {
+    font-family: "Cascadia Code", "JetBrains Mono", "Consolas",
+        "SFMono-Regular", monospace;
+}
+
+.content main pre {
+    line-height: 1.6;
+    border-radius: 0.45em;
+}
+
+@media (max-width: 640px) {
+    .content main {
+        line-height: 1.75;
+    }
+
+    .content main table {
+        display: block;
+        overflow-x: auto;
+    }
+}

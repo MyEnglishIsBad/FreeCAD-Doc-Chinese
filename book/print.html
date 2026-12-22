@@ -1,0 +1,1054 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>FreeCAD 入门与参数化建模</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="依据 FreeCAD-Documentation-Project 的英文原文改写的中文入门书，覆盖界面、草图、参数化建模与 Python 脚本。">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="theme/custom-bd4c64fa.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-816cab2a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-8f3644e9.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">FreeCAD 入门与参数化建模</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="关于本书"><a class="header" href="#关于本书">关于本书</a></h1>
+<p>FreeCAD 是一款开源、跨平台的三维参数化建模工具。仓库里的英文手册内容很多，照搬页面会把导航模板、重复说明和大量旧版本措辞也带进来。本书按“能连续读完、能马上动手”的目标，从上游英文原文中选取核心章节，重新组织并改写为中文 Markdown。</p>
+<h2 id="这本书覆盖什么"><a class="header" href="#这本书覆盖什么">这本书覆盖什么</a></h2>
+<p>首卷共八章，按四条路线展开：</p>
+<ol>
+<li><strong>认识与配置</strong>：FreeCAD 是什么、适合做什么，以及如何安装和完成最初设置。</li>
+<li><strong>界面与三维空间</strong>：工作台、三维视图、文档结构和参数化对象之间的关系。</li>
+<li><strong>从草图到实体</strong>：用一个 2×4 积木实例，完整走一遍草图、约束、凸台、线性阵列和挖槽。</li>
+<li><strong>脚本扩展</strong>：在 Python 控制台中创建几何，并编写能在属性变化时自动重算的自定义对象。</li>
+</ol>
+<p>附录提供工作台速览、术语与命令对照，以及逐页来源和许可说明。</p>
+<h2 id="适合谁"><a class="header" href="#适合谁">适合谁</a></h2>
+<p>本书面向第一次接触 FreeCAD、但已经熟悉一种编程语言或工程软件的读者。不要求有计算机辅助设计经验；会读代码会有助于理解后两章。</p>
+<h2 id="改写方式"><a class="header" href="#改写方式">改写方式</a></h2>
+<p>本书以仓库 <code>wiki/</code> 根目录下的英文页面为主要依据，而不是把现有的 <code>zh</code> 或 <code>zh-cn</code> 页面直接复制过来。改写时尽量做到：</p>
+<ul>
+<li>保留原文的技术含义、操作顺序、尺寸和代码，不凭空补出原文未验证的结论；</li>
+<li>删除页面之间的重复介绍、导航框、翻译标记和不必要的维护提示；</li>
+<li>统一术语和版式，把适合网页跳转的说明改写成适合连续阅读的章节；</li>
+<li>菜单、按钮和 API 名称保留英文原样，方便与软件界面及代码核对；</li>
+<li>如果原文存在明显的版本差异或措辞不准，采用更稳妥的概括，而不把具体限制说死。</li>
+</ul>
+<p>本书是<strong>首卷选编</strong>，不是上游仓库全部七千多个英文页面的完整翻译。首卷所依据的英文快照和页面清单见<a href="#附录-c-来源与许可">附录 C</a>。</p>
+<h2 id="阅读约定"><a class="header" href="#阅读约定">阅读约定</a></h2>
+<p>正文里的菜单路径使用 <code>→</code> 连接，例如 <code>Edit → Preferences</code>。按钮、命令和属性名放在反引号中，例如 <code>Pad</code>、<code>Shape</code>。菜单文字会随界面语言和版本变化，操作时请以英文名称为锚点。</p>
+<p>代码块是普通 Python 代码，既可在 FreeCAD 的 Python 控制台逐行执行，也可保存为宏。涉及写入文档的代码前，请先确认已经新建或打开了一个文档。</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>本书以 FreeCAD 1.0 时期的手册和当前英文快照为基础。新版本的界面布局可能略有调整；遇到不同之处时，优先确认命令名称，而不是死记位置。</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-1-章-认识-freecad"><a class="header" href="#第-1-章-认识-freecad">第 1 章 认识 FreeCAD</a></h1>
+<p><a href="https://www.freecad.org">FreeCAD</a> 是一款免费、开源（open source）的三维计算机辅助设计（computer-aided design，CAD）软件，用于创建参数化模型。从结构简单的单个零件，到由许多零件组成的大型装配体，都可以在 FreeCAD 中设计。它的源代码以 LGPL 许可公开，任何人都可以下载、使用、修改和再分发软件，也可以将其用于个人或商业用途。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_022_example.png" alt="FreeCAD 中的参数化模型示例"><span class="img-wrapper"><img src="images/FreeCAD_022_example.png" alt="FreeCAD 中的参数化模型示例"></span></label></p>
+<h2 id="参数化设计的基本含义"><a class="header" href="#参数化设计的基本含义">参数化设计的基本含义</a></h2>
+<p>FreeCAD 支持参数化设计（parametric design），即用参数以及参数之间的关系来描述设计对象。例如，一个孔的直径可以是一个参数，孔的位置则可以相对于某条边来定义。改动孔径或参照边的位置后，FreeCAD 会重新计算依赖这些值的特征，使相关几何随之更新。设计者因此不必从头重画，只需调整输入值就能尝试新的方案。</p>
+<p>这种以参数和关系驱动几何的方法常见于建筑、工程和产品设计，尤其适合需要反复修改尺寸、比较不同方案的场景。它的重点不是让软件替你决定形状，而是让你用可修改的规则描述形状：规则明确之后，改动就能沿关系传播到相关部分。在 FreeCAD 中，既可以在图形界面里调整参数，也可以用脚本进一步自动化这些操作，后面的章节会逐步介绍。</p>
+<h2 id="开源跨平台与社区"><a class="header" href="#开源跨平台与社区">开源、跨平台与社区</a></h2>
+<p>FreeCAD 可在 Windows、Linux 和 macOS 上运行，是完全的开源软件。它由全球的开发者、爱好者和用户组成的社区共同开发，而不是由某一家公司主导。社区成员以多种方式参与，包括编写和检查代码、翻译界面、编写文档、报告问题，以及贡献工作台（workbench）和其他组件；这些持续不断的贡献推动着 FreeCAD 改进。</p>
+<p>FreeCAD 还使用并集成了许多开源组件，也可以被集成到其他应用程序中。它支持多种文件格式，提供 Python 脚本接口，并允许较深入地定制界面与工作流程。因此，它既是一个可以直接使用的三维设计工具，也是一个可以研究、修改和扩展的软件项目。</p>
+<h2 id="从-2002-年至今"><a class="header" href="#从-2002-年至今">从 2002 年至今</a></h2>
+<p>FreeCAD 在 2002 年首次发布，当时还处于起步阶段。此后，在开发者和用户的持续贡献下，它缓慢而稳定地成长：一方面，核心的参数化建模能力不断增强；另一方面，与 CAD 相关的功能也延伸到了更多专门领域。例如，<code>FEM</code> 工作台可用于执行简单的有限元分析（Finite Element Analysis），<code>BIM</code> 工作台则提供建筑信息模型（Building Information Modeling，BIM）功能。这些工作台与其他社区扩展一起，让 FreeCAD 能适应不同专业背景的工作流程。</p>
+<h2 id="这本手册怎么读"><a class="header" href="#这本手册怎么读">这本手册怎么读</a></h2>
+<p>这本手册以 FreeCAD 1.0 为编写和更新对象，帮助读者从自己的项目出发开始使用 FreeCAD。阅读前不需要具备 CAD 基础：内容从安装和基本设置讲起，介绍常用工作台与建模操作，再延伸到 Python 脚本等更深入的主题。讲述尽量按步骤展开，并配有截图，入门读者可以顺序阅读，有经验的读者也可以按主题查阅。</p>
+<p><a href="https://wiki.freecad.org">FreeCAD Wiki</a> 是手册之外的另一处资料库，内容覆盖软件的各个方面，但页面众多，新读者可能不容易找到切入点。通常的建议是先通过这本手册建立整体认识，再按需要到 Wiki 查阅具体命令或专题。遇到具体问题时，也可以到 <a href="https://forum.freecad.org">FreeCAD 论坛</a> 寻求帮助、查看他人的经验。</p>
+<p>接下来，<a href="#第-2-章-安装与初次配置">第 2 章 安装与初次配置</a>会介绍如何取得、安装和准备使用 FreeCAD。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Introduction">Manual:Introduction</a> · <a href="https://wiki.freecad.org/Manual:What_is_FreeCAD">Manual:What is FreeCAD</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-2-章-安装与初次配置"><a class="header" href="#第-2-章-安装与初次配置">第 2 章 安装与初次配置</a></h1>
+<p>FreeCAD 在 Windows、macOS 和 Linux 上提供基本一致的功能和操作方式，但安装包的形式与安装途径因平台而异。Windows 和 macOS 用户通常可以从社区获得预先编译好的软件包，Linux 用户则大多通过发行版提供的软件管理器安装由维护者打包的版本。最直接的入口是 <a href="https://www.freecad.org/downloads.php">FreeCAD 官方下载页</a>；关于各平台、稳定版与开发版以及其他获取方式的更多说明，可以查看上游 Wiki 的 <a href="https://wiki.freecad.org/Download">Download</a> 页面。</p>
+<p>安装包的文件名、安装向导的界面布局和可用版本都会变化，下面介绍的是典型做法，而不是对所有版本和发行版都适用的固定步骤。开始前，建议先在下载页确认当前提供的版本、支持的系统以及对应的安装说明。另外，安装或使用 FreeCAD 不会改变你所创建文件的所有权：模型和设计文档仍然归你所有。</p>
+<p>如果打算在虚拟机中运行 FreeCAD，需要特别留意三维支持。不少虚拟机提供的 OpenGL 支持有限，FreeCAD 可能因此明显变慢，严重时甚至无法正常使用。在把虚拟机作为主要工作环境之前，先确认它是否提供可用的三维支持，并在其中实际试用。</p>
+<h2 id="稳定版与开发版"><a class="header" href="#稳定版与开发版">稳定版与开发版</a></h2>
+<p>FreeCAD 的官方发布分为稳定版和开发版，通常都能在官方下载页找到。</p>
+<ul>
+<li>**稳定版（stable release）**是正式发布的版本，官方下载页和各发行版的软件源通常都会提供。它面向日常使用，功能和接口相对稳定；不过，稳定版之间的发布间隔有时较长，未必已经包含开发分支中的全部新功能。</li>
+<li>**开发版（development version）**也称预发布版（pre-release），包含仍在开发中的新功能和修复。FreeCAD 的开发节奏较快，新内容可能几乎每天都会进入开发版。它适合想提前试用新功能或协助发现问题的用户，但稳定性和兼容性通常不如稳定版；用于重要项目前，应保留一份可回到稳定版的副本，并做好备份。</li>
+</ul>
+<p>在 Windows 上，开发版通常以 <code>.zip</code> 或 <code>.7z</code> 压缩包提供，而不是安装器。解压后直接运行其中的 <code>FreeCAD.exe</code> 即可，不需要经过正式安装流程。因此，可以将它放在另一个目录中，与已安装的稳定版并存，便于在不影响稳定版的情况下试用新版本。</p>
+<p>Ubuntu 和 Fedora 社区还可能有更新较快的构建渠道，例如 Ubuntu 的 <code>PPA</code>（Personal Package Archive，个人软件包归档）和 Fedora 的 <code>copr</code>。它们是否仍在维护、提供哪个版本，以下载页及相应仓库的当前说明为准。</p>
+<h2 id="各平台的安装方式"><a class="header" href="#各平台的安装方式">各平台的安装方式</a></h2>
+<h3 id="windows"><a class="header" href="#windows">Windows</a></h3>
+<ol>
+<li>从下载页取得适用于 Windows 的安装器。稳定版通常以 <code>.exe</code> 文件提供。</li>
+<li>运行安装器，按向导阅读并接受许可条款，并选择安装位置。默认路径通常可以直接使用，也可以改成自己方便管理的位置。</li>
+<li>如果向导提供组件选择页，确认需要安装的组件，然后继续。</li>
+<li>完成安装后启动 FreeCAD。</li>
+</ol>
+<p>如果选择的是压缩包形式的开发版，就不需要这些安装步骤，按上一节所述解压并运行 <code>FreeCAD.exe</code> 即可。</p>
+<h3 id="linux"><a class="header" href="#linux">Linux</a></h3>
+<p>打开发行版提供的软件管理器，搜索 <code>FreeCAD</code> 或 <code>freecad</code>，在结果中选择 FreeCAD 并执行安装。不同桌面环境和软件管理器的外观与步骤会有所不同，但基本方式与安装其他软件相同。</p>
+<p>Linux 上的 FreeCAD 软件包通常由发行版维护者负责打包和更新，因此不同发行版提供的版本号、打包方式和更新频率并不相同，有些版本可能落后于官方最新版本。不应假定所有发行版都提供同一个版本，或在任何时候都提供最新版。如果软件管理器中的版本不满足需要，可以查看官方下载页和上游 <code>Download</code> 页面列出的其他获取方式，也可以按上游文档从源码构建。</p>
+<h3 id="macos"><a class="header" href="#macos">macOS</a></h3>
+<ol>
+<li>从下载页下载与你的 macOS 版本相适应的软件包，它通常是一个 <code>.zip</code> 压缩文件。</li>
+<li>解压文件，把其中的 FreeCAD 应用程序拖到 <code>Applications</code> 文件夹（即“应用程序”文件夹）。</li>
+<li>从 <code>Applications</code> 中启动 FreeCAD。</li>
+</ol>
+<p>如果 macOS 因为应用来源限制而阻止 FreeCAD 启动，例如提示它不是来自 App Store，就需要按系统提示，在系统设置的安全或隐私相关页面中允许它打开。只应对来自官方或可信渠道的安装包执行这一操作。由于使用 Mac 的社区成员相对较少，macOS 软件包有时会比其他平台晚若干版本更新；具体可用版本请以下载页为准。</p>
+<h2 id="卸载"><a class="header" href="#卸载">卸载</a></h2>
+<ul>
+<li><strong>Windows</strong>：打开 <code>Settings → Apps</code>，在应用列表中找到 FreeCAD 并执行卸载。较旧版本的入口名称可能不同，也可以从控制面板的卸载程序入口操作。</li>
+<li><strong>Linux</strong>：使用当初安装 FreeCAD 时所用的软件管理器或包管理方式移除它。</li>
+<li><strong>macOS</strong>：从 <code>Applications</code> 文件夹把 FreeCAD 拖到废纸篓（<code>Trash</code>）。</li>
+</ul>
+<h2 id="初次启动后的基础偏好设置"><a class="header" href="#初次启动后的基础偏好设置">初次启动后的基础偏好设置</a></h2>
+<p>安装完成后，可以打开 <code>Edit → Preferences</code> 检查偏好设置。这里的页面很多，不必一次全部调整；下面这些选项与初期使用关系较密切。不同版本和平台的偏好设置分组可能略有不同，如果找不到某个选项，可以在相关分类中按英文名称查找。</p>
+<h3 id="常规语言单位与文档"><a class="header" href="#常规语言单位与文档">常规：语言、单位与文档</a></h3>
+<p>在 <code>Edit → Preferences → General → General</code> 中，可以设置 <code>Language</code> 和 <code>Units</code>：</p>
+<ul>
+<li><code>Language</code>：界面的显示语言。FreeCAD 默认跟随操作系统的语言，也可以在这里切换。界面翻译由社区贡献，个别语言或版本可能仍有未翻译的部分；需要与本书对照时，可以切换到英文界面，或记住命令的英文名称。</li>
+<li><code>Units</code>：项目默认使用的单位体系。选择自己所在行业或已有图纸习惯使用的单位制即可。</li>
+</ul>
+<p>在 <code>Edit → Preferences → General → Document</code> 中，可以设置与启动文档、存储和署名有关的选项：</p>
+<ul>
+<li><code>Create a new document at startup</code>：启用后，每次启动 FreeCAD 都会自动新建一个文档；如果更希望先看到起始页，可以关闭这一项。</li>
+<li><code>Storage options</code>：设置自动恢复信息和备份等行为，以便在程序崩溃或意外关闭后尽量找回工作。建议确认自动恢复信息保存得是否足够频繁；重要文件仍应主动保存到可靠位置。</li>
+<li><code>Authoring and license</code>：为新文档预设作者信息和许可声明。如果准备公开分享设计，应确认这里填写的许可条件符合你的意愿。</li>
+</ul>
+<h3 id="显示与工作台"><a class="header" href="#显示与工作台">显示与工作台</a></h3>
+<p>在 <code>Edit → Preferences → Display → Navigation</code> 中，可以调整三维视图的缩放方式：</p>
+<ul>
+<li><code>Zoom at cursor</code>：启用后，缩放以鼠标指针所在位置为中心；关闭后，以当前视图的中心为基准。</li>
+<li><code>Invert zoom</code>：反转缩放操作的方向。如果觉得滚轮方向与自己的预期相反，可以切换这一项。</li>
+</ul>
+<p>与启动和工作台有关的设置可以决定：启动 FreeCAD 后直接进入哪个工作台，是否跳过起始页，以及工作台选择器中列出哪些工作台。如果你经常只使用少数几个工作台，把不常用的工作台隐藏起来，可以让选择器更简洁；也可以指定一个最常用的工作台作为默认选项，省去每次启动后的切换。这类选项在不同版本中可能位于 <code>Workbenches</code>、<code>Start</code> 或其他启动相关页面，找不到时可以在偏好设置中查找名称含 <code>Workbench</code> 或 <code>Start</code> 的页面。</p>
+<h3 id="导入与导出"><a class="header" href="#导入与导出">导入与导出</a></h3>
+<p><code>Edit → Preferences → Import-Export</code> 用来设置各种文件格式的导入和导出参数。若需要经常与其他 CAD 或三维软件交换文件，可以在第一次使用某种格式前，查看相应页面中的默认行为是否符合需要。具体选项会随格式以及当前加载的工作台而变化。</p>
+<h2 id="安装附加组件"><a class="header" href="#安装附加组件">安装附加组件</a></h2>
+<p>FreeCAD 自带的工作台覆盖了通用建模任务，许多更专门的功能则由社区通过附加组件（add-on）提供。附加组件有不同的形式：附加工作台把某类任务的命令集中在一起，宏（macro）是一段可重复执行的自动化脚本，部件库则提供可复用的模型和模型片段。</p>
+<p>安装附加组件的入口是内置的附加组件管理器：打开 <code>Tools → Addon Manager</code>，在列表里浏览或搜索，查看所选项目的说明，然后按界面提示安装。安装完成后，若新工作台或命令没有立即出现，可重启 FreeCAD，再检查工作台选择器或菜单。各附加组件可能要求特定的 FreeCAD 版本，安装前请查看管理器中的说明。</p>
+<p>在管理器中可以找到多种社区贡献，例如：</p>
+<ul>
+<li><strong>部件库（Parts library）</strong>：社区收集的模型与模型片段，可作为现成零件用于自己的项目，安装后能在 FreeCAD 中直接访问。</li>
+<li><strong>附加工作台（additional workbenches）</strong>：针对特定任务扩展 FreeCAD，例如给模型部件添加动画、进行钣金折弯或处理建筑信息模型（BIM）等。每个工作台的说明页会介绍它提供的工具。</li>
+<li><strong>宏（macros）</strong>：社区提供的许多现成自动化脚本，可用来简化重复操作；使用前宜阅读对应说明，了解其用途和用法。</li>
+</ul>
+<p>附加组件多由社区成员维护，质量、更新频率和对新版 FreeCAD 的兼容性各不相同。安装前请阅读管理器中的项目说明，确认它支持你使用的 FreeCAD 版本，并只安装来源可信的组件。如果无法使用内置管理器，也可以手动安装附加组件；手动步骤因项目而异，请以各项目自己的说明或 <a href="https://github.com/FreeCAD/FreeCAD-addons">FreeCAD-addons</a> 仓库为准。</p>
+<p>安装和基本设置完成后，可以继续阅读<a href="#第-3-章-界面与工作台">第 3 章 界面与工作台</a>。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Installing">Manual:Installing</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-3-章-界面与工作台"><a class="header" href="#第-3-章-界面与工作台">第 3 章 界面与工作台</a></h1>
+<p>FreeCAD 建立在 Qt 框架之上，界面以简洁、直接为目标。熟悉其他 CAD 软件的人容易找到相似的控件，新用户也可以先从欢迎页和几个主要区域入手。本章依次介绍欢迎页、组织工具的工作台，以及主窗口中的面板和菜单。</p>
+<h2 id="欢迎页与开始工作"><a class="header" href="#欢迎页与开始工作">欢迎页与开始工作</a></h2>
+<p>启动 FreeCAD 后，最先看到的通常是 <code>Start</code> 页，也就是欢迎页。它把常用起步方式集中在一起：从 <code>New File</code> 区域新建参数化零件、装配、二维绘图或建筑模型，也可以创建空文档、打开已有文件，或从示例列表直接载入一个模型。欢迎页还提供教程、用户论坛等资源入口，其外观可以在首选项里调整。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_022_Start.png" alt="FreeCAD 0.22 的 Start 欢迎页，包含新建文件入口、示例列表和下方停靠的 Python 控制台"><span class="img-wrapper"><img src="images/FreeCAD_022_Start.png" alt="FreeCAD 0.22 的 Start 欢迎页，包含新建文件入口、示例列表和下方停靠的 Python 控制台"></span></label></p>
+<p>如果关闭 <code>Start</code> 标签页，可以再手动新建文档。熟练以后，也可以在首选项中设置成启动时直接进入某个工作台并新建文档，从而跳过欢迎页。无论是否使用欢迎页上的快捷入口，进入工作台后，界面都会提供新建、打开、保存等基本操作。</p>
+<h2 id="工作台让工具跟着任务走"><a class="header" href="#工作台让工具跟着任务走">工作台：让工具跟着任务走</a></h2>
+<p>FreeCAD 用**工作台（Workbench）**来组织功能。可以把它想成实验室里按学科划分的实验台：化学、生物和物理各有自己的位置，所需仪器也都放在随手可取的地方。工作台同样按任务配好菜单、工具栏和面板，让做某类建模时不必在无关命令之间寻找。</p>
+<p>切换工作台时，改变的是界面中可用的工具和控件，文档里的对象并不会被替换或清空。比如可以先在 <code>Draft</code> 工作台画基本二维图形，再切到 <code>Part</code> 工作台做进一步的实体建模。两个工作台面对的是同一份设计内容，因此不必为了换工具而另建文件。</p>
+<p>工作台（Workbench）和模块（Module）在口语中有时混用，但含义不同：模块是任何为 FreeCAD 增加功能的扩展；工作台则是一种自带工具栏、菜单等界面的模块，专门服务于某类任务。因此每个工作台都是模块，但并非每个模块都是工作台。</p>
+<p>切换入口是<strong>工作台选择器</strong>，通常位于工具栏区域。展开它的下拉列表，选择名称即可切换；当前工作台会和随之变化的一排工具一起显示出来。初学时不必记住所有命令分别属于哪个工作台，先按任务理解即可。</p>
+<h2 id="内置工作台速览"><a class="header" href="#内置工作台速览">内置工作台速览</a></h2>
+<p>原文快照列出了 19 个主要工作台。它们可以按用途分为四组；实际安装中看到的工作台会随版本、平台和所选组件略有不同。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>类别</th><th>工作台</th><th>主要用途</th></tr>
+</thead>
+<tbody>
+<tr><td>建模与草图</td><td><code>PartDesign</code></td><td>从草图建立实体零件，用 <code>Pad</code>、<code>Pocket</code> 等特征逐步加工出最终形状。</td></tr>
+<tr><td></td><td><code>Part</code></td><td>使用几何基本体和布尔运算构造、处理实体形状。</td></tr>
+<tr><td></td><td><code>Sketcher</code></td><td>绘制和编辑带几何约束的草图，为实体特征提供轮廓。</td></tr>
+<tr><td></td><td><code>Draft</code></td><td>提供二维绘图工具，以及基础的二维、三维 CAD 操作。</td></tr>
+<tr><td></td><td><code>Surface</code></td><td>创建和修改曲面，适合处理以曲面为主的形状。</td></tr>
+<tr><td></td><td><code>Assembly</code></td><td>建立并求解机械装配，检查零件之间的装配关系。</td></tr>
+<tr><td></td><td><code>BIM</code></td><td>处理建筑构件、建立 BIM（建筑信息模型）；它合并了原来的 <code>Arch</code> 工作台和早期外部的 BIM 工作台。</td></tr>
+<tr><td>网格、点云与互操作</td><td><code>Mesh</code></td><td>处理由三角形组成的网格对象。</td></tr>
+<tr><td></td><td><code>Points</code></td><td>处理点云数据。</td></tr>
+<tr><td></td><td><code>OpenSCAD</code></td><td>与 OpenSCAD 互操作，并修复构造实体几何（CSG）的模型历史。</td></tr>
+<tr><td></td><td><code>Reverse Engineering</code></td><td>把形状、实体或网格转换为参数化的 FreeCAD 特征。</td></tr>
+<tr><td>分析与生产</td><td><code>FEM</code></td><td>进行有限元分析（FEA）。</td></tr>
+<tr><td></td><td><code>CAM</code></td><td>生成 G 代码加工指令；在 0.21 及更早版本中称为 <code>Path</code>。</td></tr>
+<tr><td></td><td><code>Spreadsheet</code></td><td>创建和编辑电子表格，用来保存、计算数据。</td></tr>
+<tr><td></td><td><code>Inspection</code></td><td>检查形状的专用工具，原文说明它仍处于较早的开发阶段。</td></tr>
+<tr><td></td><td><code>TechDraw</code></td><td>从三维模型生成二维工程图，接替旧的 <code>Drawing</code> 工作台。</td></tr>
+<tr><td></td><td><code>Material</code></td><td>管理 FreeCAD 的材料系统。</td></tr>
+<tr><td></td><td><code>Robot</code></td><td>研究机器人的运动；原文注明它目前没有积极维护。</td></tr>
+<tr><td>调试</td><td><code>Test Framework</code></td><td>测试框架，用于调试 FreeCAD 本身。</td></tr>
+</tbody>
+</table>
+</div>
+<p>在原文快照对应的版本里，<code>Assembly</code> 和 <code>Material</code> 是 1.0 时期的新增工作台。对初学者来说，最关键的是 <code>Sketcher</code>、<code>PartDesign</code>、<code>Part</code> 和 <code>Draft</code>：它们分别承担草图、特征建模、基本体与布尔运算、二维绘图这几类常见任务。工作台本身可以定制，熟悉之后也可以按习惯调整工具的位置。</p>
+<h2 id="主窗口的主要区域"><a class="header" href="#主窗口的主要区域">主窗口的主要区域</a></h2>
+<p>下图以 <code>Part</code> 工作台中的立方体为例，标出了主窗口的主要区域。原文把主窗口拆成 11 个部分；位置会随版本、主题和工作台变化，但各区域的分工基本稳定。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_022_Interface.png" alt="FreeCAD 0.22 中 Part 工作台的主窗口：左侧是 Model、Tasks 与属性编辑器，中间是三维视图，底部是报告视图和 Python 控制台"><span class="img-wrapper"><img src="images/FreeCAD_022_Interface.png" alt="FreeCAD 0.22 中 Part 工作台的主窗口：左侧是 Model、Tasks 与属性编辑器，中间是三维视图，底部是报告视图和 Python 控制台"></span></label></p>
+<ol>
+<li><strong>主视图区</strong>：放置带标签页的视图窗口，可以同时显示多个文档，也可以显示同一文档的多个视图。</li>
+<li><strong>三维视图</strong>：界面的中心区域，用来显示并操作正在编辑的对象。它通常嵌在主视图区中；同一文档可以开多个三维视图，每个视图也可以单独从主窗口分离。</li>
+<li><strong><code>Model</code> 与 <code>Tasks</code> 标签页</strong>：<code>Model</code> 页以树形结构显示文档的内容；<code>Tasks</code> 页则在执行命令时接收当前工作台和工具所需的输入，例如一个特征的尺寸或选项。</li>
+<li><strong>属性编辑器</strong>：在 <code>Model</code> 页处于活动状态时显示，用来查看和编辑对象公开的属性。<code>Data</code> 页主要管理对象的几何与参数数据，例如长度；<code>View</code> 页管理与显示有关的属性，例如颜色和可见性。</li>
+<li><strong>选择视图</strong>：列出当前选中的对象或子元素，例如顶点、边和面。选中的内容会在这里以条目形式显示出来。</li>
+<li><strong>报告视图</strong>：显示程序输出的消息、警告和错误，是排查操作失败原因时首先查看的地方。</li>
+<li><strong>Python 控制台</strong>：打印通过界面执行的命令，也接受直接输入的 Python 代码。后续章节会用它来创建几何和编写参数化对象。</li>
+<li><strong>状态栏</strong>：显示随操作变化的提示信息。右下角通常还有导航方式指示器，第 4 章会用到。</li>
+<li><strong>工具栏区</strong>：停靠当前工作台和标准命令的工具栏。许多按钮还带有下拉箭头，可展开同一命令的变体。</li>
+<li><strong>工作台选择器</strong>：显示并切换当前活动工作台。</li>
+<li><strong>标准菜单</strong>：保存、打开、撤销、视图控制等程序的基本操作，主要从这里进入。</li>
+</ol>
+<p>多数面板的显示状态可以从 <code>View → Panels</code> 调整：不需要的面板可以关闭，之后也能重新打开。</p>
+<h2 id="自定义界面"><a class="header" href="#自定义界面">自定义界面</a></h2>
+<p>FreeCAD 的界面允许较大幅度的定制。工具栏和面板可以拖动到新位置、并排堆叠，也可以停靠在不同区域；关闭后还能再次显示。如果常用命令分散在几个工作台里，可以创建自己的工具栏，把不同工作台的工具放到同一排；还可以为命令分配新的键盘快捷键，或修改已有快捷键。</p>
+<p>主要的定制入口是 <code>Tools → Customize</code>，面板的开关则多在 <code>View → Panels</code>。初学阶段不必急着配置；先认识默认布局，再把真正影响效率的地方按习惯调整即可。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:The_FreeCAD_Interface">Manual:The FreeCAD Interface</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-4-章-观察导航与选择"><a class="header" href="#第-4-章-观察导航与选择">第 4 章 观察、导航与选择</a></h1>
+<p>建模时最先遇到的操作，往往不是画线或拉伸，而是把视图转到合适的方向并选中正确的对象。本章先建立三维坐标和相机的直观印象，再说明默认鼠标操作、键盘视图命令、导航立方体和选择方法。</p>
+<h2 id="三维空间与原点"><a class="header" href="#三维空间与原点">三维空间与原点</a></h2>
+<p>FreeCAD 在三维欧几里得空间中工作，用 X、Y、Z 三个轴确定方向。从上方观察默认场景时，通常 X 轴向右，Y 轴向里（向后），Z 轴向上；三个轴相交于坐标都为 0 的<strong>原点</strong>。改变观察方向时，坐标轴在屏幕上的朝向也会跟着改变，但模型在空间中的坐标不变。</p>
+<p>空间中的每个位置用一组 <code>(x, y, z)</code> 坐标表示。例如点 <code>(2, 3, 1)</code> 表示沿 X 轴量 2 个单位、沿 Y 轴量 3 个单位、再沿 Z 轴量 1 个单位。</p>
+<h2 id="用相机来理解平移旋转和缩放"><a class="header" href="#用相机来理解平移旋转和缩放">用相机来理解平移、旋转和缩放</a></h2>
+<p>观察三维模型很像操作一台围绕模型工作的相机：</p>
+<ul>
+<li><strong>平移（pan）</strong>：把相机向左右或上下移动，取景框随之平移，物体本身的位置不变。</li>
+<li><strong>旋转（rotate）</strong>：让相机围绕焦点转动，从不同侧面观察同一物体。模型的朝向并没有被修改，改变的是观察角度。</li>
+<li><strong>缩放（zoom）</strong>：把相机移近或移远，让模型在视图中变大或变小。</li>
+</ul>
+<p>这三种操作只改变视图，不会改变几何的形状、尺寸，也不会修改对象在三维空间中的 <code>Placement</code>。真正改变模型的操作是草图、特征编辑等建模命令。</p>
+<h2 id="默认的-cad-鼠标导航"><a class="header" href="#默认的-cad-鼠标导航">默认的 CAD 鼠标导航</a></h2>
+<p>FreeCAD 提供多种鼠标导航风格，初始化后的默认风格是 <code>CAD</code>。它的主要操作如下：</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>目的</th><th>默认鼠标操作</th></tr>
+</thead>
+<tbody>
+<tr><td>选择</td><td>用左键单击对象或子元素。</td></tr>
+<tr><td>缩放</td><td>滚动中键滚轮；也可按住 <code>Ctrl</code> 和 <code>Shift</code>，再按住右键拖动。</td></tr>
+<tr><td>旋转</td><td>按住中键，再按住左键或右键并移动鼠标；也可按住 <code>Shift</code>，再用右键拖动。</td></tr>
+<tr><td>平移</td><td>按住中键拖动；也可按住 <code>Ctrl</code>，再用右键拖动。</td></tr>
+</tbody>
+</table>
+</div>
+<p>这里的“按住中键”是指按下滚轮本身，而不是滚动滚轮。旋转和平移时按住多个键看起来有些复杂，但用熟之后可以左手放在键盘修饰键上、右手操作鼠标，在看局部和看全局之间快速切换。</p>
+<h2 id="切换其他导航方式"><a class="header" href="#切换其他导航方式">切换其他导航方式</a></h2>
+<p>除了 <code>CAD</code>，原文快照还列出 <code>Blender</code>、<code>Gesture</code>、<code>Maya-Gesture</code>、<code>OpenCascade</code>、<code>OpenInventor</code>、<code>OpenSCAD</code>、<code>Revit</code>、<code>TinkerCAD</code> 和 <code>Touchpad</code> 等风格，并把 <code>SolidWorks</code> 与 <code>Siemens NX</code> 标为 1.1 起提供。不同风格的核心目标相同，只是把选择、缩放、旋转、平移分配到不同的鼠标按钮、键盘修饰键、手势或触摸板操作上。</p>
+<p>切换方式有三种：</p>
+<ol>
+<li>点击界面右下角的导航方式指示器，在弹出的菜单中选择；</li>
+<li>在三维视图中右键单击，从上下文菜单切换；</li>
+<li>打开 <code>Edit → Preferences</code>，在相应设置中选择默认导航方式。</li>
+</ol>
+<p>把鼠标停在右下角的菜单项上，通常会出现提示，简要说明该风格如何操作。不必背下所有风格的完整对照表；选一个熟悉的即可。如果发现左键不再负责选择、拖动鼠标时视图的响应也和预期不同，先检查当前导航风格，往往就能找到原因。</p>
+<h2 id="常用键盘视图操作"><a class="header" href="#常用键盘视图操作">常用键盘视图操作</a></h2>
+<p>无论采用哪种鼠标导航风格，都有一组键盘视图命令可用；它们也能从 <code>View</code> 菜单调用，其中一部分还在视图工具栏上有按钮。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>按键</th><th>作用</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Ctrl</code> + <code>+</code> / <code>Ctrl</code> + <code>-</code>，或 <code>PgUp</code> / <code>PgDn</code></td><td>放大 / 缩小视图。</td></tr>
+<tr><td>方向键 <code>←</code>、<code>→</code>、<code>↑</code>、<code>↓</code></td><td>向左、向右、向上、向下平移视图。</td></tr>
+<tr><td><code>Shift</code> + <code>←</code> / <code>Shift</code> + <code>→</code></td><td>将视图旋转 90°。</td></tr>
+<tr><td>数字键 <code>0</code></td><td>等轴测视图（Isometric）。</td></tr>
+<tr><td>数字键 <code>1</code></td><td>前视图（Front）。</td></tr>
+<tr><td>数字键 <code>2</code></td><td>俯视图（Top）。</td></tr>
+<tr><td>数字键 <code>3</code></td><td>右视图（Right）。</td></tr>
+<tr><td>数字键 <code>4</code></td><td>后视图（Rear）。</td></tr>
+<tr><td>数字键 <code>5</code></td><td>仰视图（Bottom）。</td></tr>
+<tr><td>数字键 <code>6</code></td><td>左视图（Left）。</td></tr>
+<tr><td>依次按 <code>V</code>、<code>O</code></td><td>切换到正交视图（Orthographic）。</td></tr>
+<tr><td>依次按 <code>V</code>、<code>P</code></td><td>切换到透视视图（Perspective）。</td></tr>
+</tbody>
+</table>
+</div>
+<p>正交视图没有近大远小的透视效果，适合比较尺寸和判断平行关系；透视视图更接近眼睛看到的景象，便于感受空间深度。英文原文只说明使用“数字键”，没有进一步区分主键盘上方数字行和右侧数字小键盘。如果一组数字键在当前键盘布局下不起作用，可以从 <code>View</code> 菜单选择对应的标准视图命令，不必依赖默认键位。</p>
+<h2 id="导航立方体"><a class="header" href="#导航立方体">导航立方体</a></h2>
+<p>默认布局中，三维视图右上角有一个导航立方体（Navigation Cube），用来快速切换观察方向。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_022_Cube.png" alt="FreeCAD 三维视图右上角的导航立方体，立方体面上标有 TOP、FRONT 等方向"><span class="img-wrapper"><img src="images/FreeCAD_022_Cube.png" alt="FreeCAD 三维视图右上角的导航立方体，立方体面上标有 TOP、FRONT 等方向"></span></label></p>
+<ul>
+<li>单击立方体的某个面，视图会转到与该面相对的方向。例如单击标有 <code>TOP</code> 的面，就从上方向下看。</li>
+<li>单击立方体周围的三角形箭头，视图沿箭头方向旋转 45°。</li>
+<li>单击两个弯曲箭头，视图绕一条指向观察者的轴旋转 45°。</li>
+<li>单击立方体右上角的圆形按钮，视图绕当前竖直方向旋转 180°。</li>
+</ul>
+<p>立方体右下角还有一个菜单按钮。展开菜单后可以选择让它可移动；启用后，就能把立方体拖到视图中的其他位置。导航立方体只改变观察方向，不会移动模型。</p>
+<h2 id="选择对象与子元素"><a class="header" href="#选择对象与子元素">选择对象与子元素</a></h2>
+<p>在默认 <code>CAD</code> 风格下，左键就是选择按钮。把光标移到模型上单击，可以选中对象及其一个子元素——<strong>顶点、边或面</strong>；在视图中选中的部分会高亮显示。</p>
+<ul>
+<li><strong>多选</strong>：按住 <code>Ctrl</code>（macOS 上为 <code>Cmd</code>）继续单击，可同时选中多个对象，也可选中多个顶点、边或面；这些子元素可以属于同一个对象，也可以来自不同对象。</li>
+<li><strong>取消全部选择</strong>：用选择按钮在三维视图的空白处单击，当前选择会被清空。</li>
+<li><strong>检查选择结果</strong>：<code>Selection view</code> 面板列出当前选中的对象和子元素，适合在复杂的模型或子元素选择中确认究竟选中了什么。可从 <code>View → Panels</code> 打开它，也可以在面板的搜索框中查找对象名来定位并选择对象。</li>
+</ul>
+<p>原文还注明，在 1.1 及更早版本中，双击对象会同时选中该对象及其全部子元素；若使用更新版本，应以实际界面行为为准。选择操作是许多建模命令的第一步：先选定边、面或草图，再调用命令，参数才会知道该作用在什么几何上。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Navigating_in_the_3D_View">Manual:Navigating in the 3D View</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-5-章-文档参数化对象与依赖关系"><a class="header" href="#第-5-章-文档参数化对象与依赖关系">第 5 章 文档、参数化对象与依赖关系</a></h1>
+<p>使用 FreeCAD 时，屏幕上看到的模型、草图和辅助对象都归属于一个文档；它们之间又往往通过参数和依赖关系连在一起。理解这两层结构，有助于解释为什么改一个尺寸能带动整个零件更新，也有助于判断一次修改需要在哪里完成。</p>
+<h2 id="文档多个视图与活动文档"><a class="header" href="#文档多个视图与活动文档">文档、多个视图与活动文档</a></h2>
+<p>**文档（document）**是设计的容器，包含构成场景的对象和元素。对象可以由不同工作台创建：可以在 <code>Sketcher</code> 里画草图，在 <code>PartDesign</code> 里拉伸成实体，再到别的用途的工作台继续处理。切换工作台不会离开当前文档，因此多种工具可以围绕同一份设计协作。把文档保存到磁盘，就得到一份包含全部工作的工程文件。</p>
+<p>FreeCAD 文档以 <code>.FCStd</code> 格式保存。它是一个基于 ZIP 的复合存档，与 LibreOffice 等软件采用的多文件封装方式相似：关于文档和对象的多个内部文件被打包在同一个文件中。遇到技术问题时，往往可以把 <code>.FCStd</code> 文件当作压缩包解开，直接检查其中的内容，用于排查问题或恢复数据。能否恢复取决于损坏程度，因此解包更适合作为诊断和抢救手段；平时仍应保留可正常打开的备份。</p>
+<p>FreeCAD 可以同时打开多个文档，也可以为同一文档打开多个视图，从不同角度观察同一份对象。标签栏中当前选中的文档就是<strong>活动文档</strong>：它显示在当前三维视图里，大多数命令也会作用于它。切换到另一个文档的标签页，活动文档随之改变，后续操作应确认自己仍在想编辑的那份文档中。</p>
+<h2 id="树视图中的对象组与名称"><a class="header" href="#树视图中的对象组与名称">树视图中的对象、组与名称</a></h2>
+<p>文档的内容和结构主要显示在**树视图（Tree View）**中。这里可以看到文档包含哪些对象，以及它们之间的包含和特征关系。可以新建组、把对象放进组，也可以删除不再需要的对象。右键单击对象或组，可以改名、修改颜色等显示属性、切换可见性；当前工作台还可能提供额外的右键命令。</p>
+<p>对象的类型随工作台而异。例如 <code>Mesh</code> 工作台在文档中加入网格对象，<code>Part</code> 工作台加入 Part 对象，<code>PartDesign</code> 则加入草图、Pad、Pocket 等特征对象。它们都能出现在同一个文档的树视图里，但各自可以编辑的属性、可执行的命令并不相同。理解对象由哪个工作台创建，通常比死记图标更有用。</p>
+<p>每个对象都有两个容易混淆的名字：</p>
+<ul>
+<li><code>Name</code>：文档内唯一的内部名称，不能直接在属性编辑器中修改。脚本和对象引用使用它来准确指向对象。</li>
+<li><code>Label</code>：显示给用户看的名称，通常就是树视图中看到的文字，可以通过重命名修改。</li>
+</ul>
+<p>由于 <code>Label</code> 可以由用户自由设定，看到两个对象显示名相似时，可以回到 <code>Name</code> 这个稳定的内部标识来区分它们。</p>
+<h2 id="参数化对象用属性和规则生成几何"><a class="header" href="#参数化对象用属性和规则生成几何">参数化对象：用属性和规则生成几何</a></h2>
+<p>FreeCAD 采用<strong>参数化建模（parametric modeling）</strong>：几何不是像捏泥塑那样直接塑成，而是由一组属性和规则生成。例如要得到一个圆柱，只需给出半径和高度，程序便据此计算出精确的几何形状。属性是输入，规则负责把输入变成几何输出。</p>
+<p>参数的取值范围很广，可以是整数、浮点数，也可以是有单位的物理量（如毫米、米或英尺）、三维坐标、文字字符串，甚至是对其他对象的引用。因此，一个对象的属性既可以保存自己的尺寸，也可以指向另一个对象，从它那里取得形状或数据。参数化对象可以理解为一段随参数变化而重新计算的小规则：某个输入改变后，它按规则重新生成自己的形状。</p>
+<p>这种机制让复杂模型可以通过一串步骤建立。每一步新增的对象都从已有对象取得某些特征，同时加入自己的属性：草图提供轮廓，特征根据轮廓生成实体，后续草图又可以附着在已有的面上，再由新的特征继续加工。</p>
+<h2 id="pad-与-pocket会跟随修改的建模链"><a class="header" href="#pad-与-pocket会跟随修改的建模链"><code>Pad</code> 与 <code>Pocket</code>：会跟随修改的建模链</a></h2>
+<p>设想用参数化方法制作一块带孔的板：</p>
+<ol>
+<li>先画一张长方形底板的草图（可以记为 Plate Sketch），用长度 l 和宽度 w 控制轮廓。这张草图是后续实体的基础。</li>
+<li>对草图执行 <code>Pad</code>。<code>Pad</code> 把二维轮廓按指定距离“推”成三维实体，相当于拉伸；生成的实体同时取决于草图形状和拉伸距离。</li>
+<li>在实体顶面画一张圆草图（Circle Sketch），以直径 d 控制圆的大小。</li>
+<li>对圆草图执行 <code>Pocket</code>。<code>Pocket</code> 从已有实体中切除材料，相当于在底板上挖槽或开孔，切出的空间由圆草图和切除设置决定。</li>
+</ol>
+<p><code>Pad</code> 负责“加材料”，<code>Pocket</code> 负责“减材料”。更重要的是，整条链保留着来源：如果之后把底板的长度、宽度或圆的直径改掉，<code>Pad</code>、圆草图与 <code>Pocket</code> 的结果会按依赖关系更新，最终零件也随之改变，不必从头重画。与直接得到一堆固定顶点的方法相比，这正是参数化建模最实用的地方。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_022_ParametricDesignDependGraph.png" alt="参数化零件的依赖图：Pocket、Pad、底板草图和圆草图之间的依赖关系，下方还显示 Origin 的基准轴与基准面"><span class="img-wrapper"><img src="images/FreeCAD_022_ParametricDesignDependGraph.png" alt="参数化零件的依赖图：Pocket、Pad、底板草图和圆草图之间的依赖关系，下方还显示 Origin 的基准轴与基准面"></span></label></p>
+<p>按依赖关系看，<code>Pad</code> 依赖底板草图；圆草图附着在 <code>Pad</code> 生成的顶面上，因此也依赖 <code>Pad</code>；<code>Pocket</code> 则依赖 <code>Pad</code> 和圆草图。图底部的 <code>Origin</code> 提供原点及 X、Y、Z 基准轴和 XY、YZ、XZ 基准面，它们也是后续几何可以引用的基础。</p>
+<h2 id="重算与依赖关系的规则"><a class="header" href="#重算与依赖关系的规则">重算与依赖关系的规则</a></h2>
+<p>参数改变后，FreeCAD 需要重新计算受影响的对象。这里有两条值得记住的规则。</p>
+<p><strong>第一，重算不一定总是自动发生。</strong> 可能改动文档大部分内容、耗时较长的操作不会被立即执行。发生改变的对象，以及所有直接或间接依赖它的对象，会被标记为“需要重算”，树视图中通常出现一个小的蓝色图标。这时要点击重算按钮，或选择 <code>Edit → Recompute</code>，让所有带标记的对象重新计算。如果刚改了参数却发现模型没有变化，先检查树视图里是否有待重算标记，再决定下一步。</p>
+<p><strong>第二，依赖关系不能形成环。</strong> 对象之间的依赖应始终朝同一方向流动：A 可以依赖 B，B 可以依赖 C，但不能让 C 又反过来依赖 A。多个对象共享同一个上游则是完全允许的，例如 B 和 C 都依赖 A，不会构成循环。<code>Tools → Dependency Graph</code> 可以画出对象之间的依赖图，既适合理清零件是怎样一步步生成的，也有助于发现异常的依赖或循环。参数传播正是沿这张有向无环图进行的；环会让“先算谁、后算谁”失去确定答案，因此必须避免。</p>
+<h2 id="并非所有对象都是参数化的"><a class="header" href="#并非所有对象都是参数化的">并非所有对象都是参数化的</a></h2>
+<p>从其他文件导入的几何常常只保留形状，不带有半径、拉伸距离这类生成规则，是简单的非参数化对象。它们没有可回溯的建模参数链，但仍可以作为新建参数化对象的基础或起点。是否适合这样做，一方面取决于想创建的对象需要什么输入，另一方面取决于导入几何的质量。看到树视图里有一个对象，并不意味着它一定能通过改几个数值来改变形状。</p>
+<h2 id="所有对象的共同基础属性"><a class="header" href="#所有对象的共同基础属性">所有对象的共同基础属性</a></h2>
+<p>所有文档对象都有 <code>Name</code> 和 <code>Label</code> 这类基本属性。几何类对象（例如 <code>Part</code> 形状或 <code>PartDesign</code> 的实体）通常还带有 <code>Placement</code>，用来描述它在三维空间中的位置和朝向；但并非每一种文档对象都有 <code>Placement</code>，某些容器、组或应用层对象可能没有。参数化对象只是在共同属性之外，又拥有决定几何如何生成的数据和重算规则。所以，非参数化对象并不“特殊”；它们同样能被文档管理、显示和定位，只是不能靠修改建模参数来重塑。</p>
+<p>在 FreeCAD 中，还可以用 Python 编写自定义参数化对象。本书<a href="#第-7-章-用-python-创建和操作几何">第 7 章 用 Python 创建和操作几何</a>先介绍脚本基础，<a href="#第-8-章-创建自定义参数化对象">第 8 章 创建自定义参数化对象</a>再把这些思路用于编写自己的对象类型。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:The_FreeCAD_document">Manual:The FreeCAD document</a> · <a href="https://wiki.freecad.org/Manual:Parametric_objects">Manual:Parametric objects</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-6-章-从草图到零件24-积木"><a class="header" href="#第-6-章-从草图到零件24-积木">第 6 章 从草图到零件：2×4 积木</a></h1>
+<p><code>PartDesign</code> 工作台的核心思路，是先画二维轮廓，再把它变成三维实体。拉伸（<code>Pad</code>）、旋转（<code>Revolution</code>）和挖除（<code>Pocket</code>）等操作都能以草图为起点，生成带参数的实体模型。这里的参数不只是几个尺寸：草图改了，由它生成的特征会跟着更新；特征改了呢，后续步骤也会重新计算。正因为每一步之间有这种联系，零件可以越画越复杂，却仍能回头调整。对于既要求尺寸精确、又希望保留修改余地的零件，这种组织方式尤其合适。</p>
+<p>这种工作方式也很适合准备三维打印模型。切片程序需要封闭、没有缺口的实体，而 <code>PartDesign</code> 要求各步特征都建立在同一个连贯的实体（Body）之内，而不是各做各的、再松散地拼在一起。这样就能避免切口、缝隙和重叠面。模型完成后还可以导出为 STL 文件，交给三维打印软件处理。</p>
+<p>本章练习的成品是一块 2×4 积木。建模只使用 <code>Sketcher</code> 和 <code>PartDesign</code> 的工具；<code>Sketcher</code> 的工具已包含在 <code>PartDesign</code> 中，不必在两个工作台之间来回切换。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_RedBrick.png" alt="本章要制作的 2×4 积木"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_RedBrick.png" alt="本章要制作的 2×4 积木"></span></label></p>
+<h2 id="草图约束与完全定义"><a class="header" href="#草图约束与完全定义">草图、约束与完全定义</a></h2>
+<p><code>PartDesign</code> 中的实体主要从草图开始。草图是由直线段、圆弧、椭圆等二维几何元素组成的轮廓，上面还附着一系列约束。约束既作用于一条线段本身，也作用于端点、圆心等关键点：例如，竖直约束让一条线保持竖直，锁定约束则会固定某个点的位置，使它不能自由移动。</p>
+<p>草图处在不同约束状态时，含义也不一样：</p>
+<ul>
+<li><strong>欠约束</strong>：还有几何位置或尺寸没有被固定，可以拖动改变。轮廓能画出来，不代表它的形状和位置已经明确。</li>
+<li><strong>完全约束</strong>：每个点都被恰当数量的约束锁定，整张草图没有可以自由移动的部分。这通常是建模时追求的状态，因为设计被完整定义，后续修改更容易预测。</li>
+<li><strong>过约束</strong>：加入的约束超过了实际需要，几何关系彼此冲突或重复。<code>FreeCAD</code> 会提示冗余或冲突的约束；继续保留它们，后面的拉伸、切除等操作也可能受到影响。</li>
+</ul>
+<p>这里的关键不是把约束堆得越多越好，而是让约束恰好表达设计意图。尺寸数值可以修改，几何关系则约束边与点之间的位置关系；二者配合得当时，调整某个尺寸，轮廓仍能保持原来的形状和相对位置，不会一改就散。约束需要逐项添加，不能指望多画几个尺寸就自动稳定。先在 <code>XY</code> 平面上把一个矩形完全确定下来，后面的每一步都以前一步为基准，这就是本练习的主线。</p>
+<blockquote>
+<p><strong>提示</strong>：当草图从当前的欠约束状态变成绿色，就表示它已经完全约束。此时若再添加多余的约束，就会造成过约束；看到冗余或冲突提示时，应先处理多余约束，再继续建模。如果一时分不清是哪条约束造成冲突，可以从最近添加的那条开始检查。</p>
+</blockquote>
+<p>草图有专门的编辑模式，几何形状和约束都在这个模式里修改。离开编辑模式后，它就和 <code>FreeCAD</code> 中的其他对象一样保存在文档里：既可以作为 <code>PartDesign</code> 工具的输入，也可以用于 <code>Part</code>、<code>BIM</code> 等其他工作台。需要回头改图时，再进入编辑模式即可。</p>
+<h2 id="建模步骤"><a class="header" href="#建模步骤">建模步骤</a></h2>
+<p><strong>1. 在 <code>XY</code> 平面上新建基础草图。</strong> 切换到 <code>PartDesign</code> 工作台，单击 <code>New Sketch</code>，选择 <code>XY</code> 平面作为“地面”。草图建好后会立刻进入编辑模式，视图也自动转到正对着草图的方向。</p>
+<p><strong>2. 画基础矩形，先观察它的约束。</strong> 选择 <code>Rectangle</code> 工具，在视图中依次单击两个对角点，画出矩形。点的位置不用讲究，可以先放在任何地方，但不要点到坐标轴上。<code>FreeCAD</code> 会自动为矩形加好约束：两条竖边带竖直约束，两条横边带水平约束，四个角则以点重合约束连在一起。这时拖动矩形的边，形状仍会服从这些约束。不过草图还是欠约束的：还缺长度、宽度，以及沿 X 方向、Y 方向的位置，所以整体仍能移动。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_re_UC.png" alt="基础矩形尚欠约束，尺寸与位置还未确定"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_re_UC.png" alt="基础矩形尚欠约束，尺寸与位置还未确定"></span></label></p>
+<p><strong>3. 加两个尺寸和一条对称约束。</strong> 先启用 <code>automatic dimension</code>，选中一条竖直边，把长度设为 <code>23.7 mm</code>；工具仍激活时，再选一条水平边，把长度设为 <code>47.7 mm</code>。随后切换到 <code>Symmetry constraint</code>：依次选择矩形的左上角点、右下角点，最后选择原点，也就是红色与绿色坐标轴的交点。这条约束保证矩形关于原点居中，也就同时限制了两个方向的位置。此时尺寸和位置都已确定，草图线条变为绿色，表示完全约束。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_re.png" alt="高度、宽度和关于原点对称都已约束，矩形完全定义"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_re.png" alt="高度、宽度和关于原点对称都已约束，矩形完全定义"></span></label></p>
+<p><strong>4. 退出草图编辑，拉伸成积木主体。</strong> 单击任务面板顶部的 <code>Close</code>，或直接按 <code>Escape</code>，即可结束编辑。以后想修改，仍可在树视图中双击草图，或右键选择编辑草图。现在对该草图使用 <code>Pad</code>，把拉伸距离设为 <code>14.4 mm</code>，其余选项保持默认值。<code>Pad</code> 与 <code>Part</code> 工作台的 <code>Part Extrude</code> 相似，但两者有个重要区别：<code>Pad</code> 始终与自己的草图绑定，不能自由脱离草图移动；若想移动它，必须去移动基础草图。它也会继续留在同一个实体中，这正是各步特征能前后衔接的原因。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_padding.png" alt="基础草图拉伸 14.4 mm 后得到积木主体"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_padding.png" alt="基础草图拉伸 14.4 mm 后得到积木主体"></span></label></p>
+<p><strong>5. 在顶面新建草图，画两个圆。</strong> 选中积木的顶面，先用 <code>Align to selection</code> 把视图对齐到这个面，以便准确放置圆。再单击 <code>New Sketch</code>，新草图就会直接建在顶面上。选择 <code>Circle</code> 工具，在两个任意位置各画一个圆；这一步先只确定有两个圆，位置和大小稍后再约束。</p>
+<blockquote>
+<p><strong>提示</strong>：要在已有实体的某个面上继续建模，先选中的就是这个面。这样 <code>New Sketch</code> 会把草图附着到该面上，以后 <code>Pad</code> 才会从它所在的顶面向上长出圆柱，而不是在别处另起一个实体。</p>
+</blockquote>
+<p><strong>6. 约束两个圆关于 X 轴对称且等径。</strong> 同时选择两个圆的圆心和 X 轴（红线），应用 <code>Symmetry constraint</code>，使两个圆心关于 X 轴对称。接着分别选择两个圆的圆周，应用 <code>Equal</code>，让它们等径。最后用 <code>automatic dimension</code> 把其中一个圆的直径设为 <code>7.2 mm</code>。另一个圆已经受等径约束，不必再加一次直径尺寸，它会自动与这个圆一致。</p>
+<p><strong>7. 引用顶面边线，定下圆心位置。</strong> 想把圆相对顶面边缘放准，先得能引用那些边。打开 <code>External geometry</code>，选择顶面的左边线；这条边会以红色显示，成为可被草图约束引用的外部几何，而不再是草图里新画的线段。接着以这条外部边线的上端点为参照，把其中一个圆的圆心到它的水平距离和竖直距离都设为 <code>6 mm</code>。由于两个圆已经对称且等径，另一个圆会跟着调整。至此，两个圆的大小和位置都由约束确定，顶面草图也完全约束了。这时即使回头修改基础草图的长度或宽度，顶面仍会随附着关系更新，后面从它长出的圆柱也不会错位。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_TopFaceSketch.png" alt="顶面上两个圆已对称、等径，圆心位置由外部几何和 6 mm 距离确定"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_TopFaceSketch.png" alt="顶面上两个圆已对称、等径，圆心位置由外部几何和 6 mm 距离确定"></span></label></p>
+<p><strong>8. 把两个圆拉伸成圆柱凸台。</strong> 退出草图编辑，选中这张新草图，再用 <code>Pad</code>，拉伸距离设为 <code>2.7 mm</code>。这两个圆不是另起炉灶的独立对象：草图建在顶面上，拉伸就直接从现有积木主体向上长出两个圆柱。只要始终让下一步建立在已有实体之上，各特征就一直在构造同一个连贯的实体，而不是一堆碰巧摆在一起的零件。对于需要逐步搭建、每一步都要与前面的形状对齐的复杂零件，这一点尤其重要。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_topCylPad.png" alt="两个圆向上拉伸 2.7 mm 后形成圆柱凸台"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_topCylPad.png" alt="两个圆向上拉伸 2.7 mm 后形成圆柱凸台"></span></label></p>
+<p><strong>9. 用线性阵列做齐四个圆柱凸台。</strong> 选中刚完成的这个 <code>Pad</code> 特征，单击 <code>Linear pattern</code>。把阵列长度设为 <code>36 mm</code>，这是四组凸台合计要覆盖的总跨度；方向选择水平草图轴（<code>Horizontal sketch axis</code>），并把实例数设为 <code>4</code>。这样原来的一对圆柱连同它们的凸台一共复制成四组，顶面就有八个并排的圆柱凸台了。注意，被阵列的是生成凸台的 <code>Pad</code> 特征，而不是单独选中某一个圆；两个圆连同各自的高度作为一个整体重复，四组的结果正好是八个。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_topPattern.png" alt="对圆柱凸台 Pad 做长度 36 mm、4 个实例的线性阵列，得到八个圆柱"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_topPattern.png" alt="对圆柱凸台 Pad 做长度 36 mm、4 个实例的线性阵列，得到八个圆柱"></span></label></p>
+<p><strong>10. 在底面新建内腔草图并画矩形。</strong> 接下来用 <code>Pocket</code> 挖出积木内部。选中积木的底面，单击 <code>New Sketch</code>，用 <code>Rectangle</code> 在面上画一个矩形。然后选择它的左上角点、右下角点，再选择原点，应用 <code>Symmetry constraint</code>，使矩形关于原点对称。此时先不急着确定它离边缘有多远，下一步会专门处理。</p>
+<p><strong>11. 用外部几何和 <code>1.8 mm</code> 偏移定位底面矩形。</strong> 打开 <code>External geometry</code>，选择底面的左边线，它会同样以红色高亮。接着用 <code>automatic dimension</code>，在底面左边线的上端点与矩形的左上角点之间，分别标注水平距离和竖直距离，两项都设为 <code>1.8 mm</code>。这两个尺寸把矩形的左上角固定在底面左上角附近，而刚加的对称约束又确定了其余各边，内腔轮廓的位置和大小就定下来了。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_BottomRec.png" alt="底面矩形关于原点对称，并通过外部几何与 1.8 mm 距离定位"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_BottomRec.png" alt="底面矩形关于原点对称，并通过外部几何与 1.8 mm 距离定位"></span></label></p>
+<p><strong>12. 在底面上画三个外圆。</strong> 用 <code>Circle</code> 工具，先在 X 轴（红线）上单击一次作为圆心，再在远离 X 轴的位置单击确定圆周，这样圆心会自动受约束落在 X 轴上。重复两次，再画两个圆心同样在 X 轴上的圆。选中三个圆的圆周，应用 <code>Equal</code>，使三个外圆等径。把其中一个圆的直径设为 <code>9.765 mm</code>。位置方面，先标注最左圆心到前面所画矩形左边线的距离为 <code>10.2 mm</code>，再标注左圆与中圆的圆心距离为 <code>12 mm</code>，最后以同样的 <code>12 mm</code> 标注中圆与右圆的圆心距离。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_BottomOuterCirc.png" alt="底面三个外圆等径，圆心在 X 轴上，左侧定位 10.2 mm；图中最右侧间距 12.2 mm 是旧截图中的数值，应按正文设为 12 mm"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_BottomOuterCirc.png" alt="底面三个外圆等径，圆心在 X 轴上，左侧定位 10.2 mm；图中最右侧间距 12.2 mm 是旧截图中的数值，应按正文设为 12 mm"></span></label></p>
+<blockquote>
+<p><strong>注意</strong>：这张中间截图的右下角把最后一段圆心距显示为 12.2 mm；这是截图遗留的旧数值。按正文、下一张完成草图的截图和最终积木模型，左圆到中圆、中圆到右圆的圆心距都应为 12 mm。</p>
+</blockquote>
+<p><strong>13. 加三个与它们同心等径的内圆。</strong> 再新建三个圆，让它们分别与已有的三个外圆同心。可以借助自动捕捉逐一对准，也可以先随便画在草图里，再用 <code>Coincident</code> 把每个新圆的圆心与对应外圆的圆心约束在一起。选中这三个新内圆，应用 <code>Equal</code>，并把其中一个内圆的直径设为 <code>7.2 mm</code>。至此，底面草图上有三组同心圆，每组外圆直径为 <code>9.765 mm</code>、内圆直径为 <code>7.2 mm</code>；外圆圆心都在 X 轴上，三组外圆等径、三个内圆也等径。完成这些约束后退出草图。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_bottomSketchCom.png" alt="底面三组同心圆已完成，三个内圆等径，直径 7.2 mm"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_bottomSketchCom.png" alt="底面三组同心圆已完成，三个内圆等径，直径 7.2 mm"></span></label></p>
+<p><strong>14. 挖出深度为 <code>12 mm</code> 的内腔。</strong> 选中已经完成的底面草图，改用 <code>Pocket</code> 工具。<code>Pocket</code> 是 <code>PartDesign</code> 中的切除工具，作用类似 <code>Part</code> 工作台的 <code>Part Cut</code>；它会按草图轮廓，从现有积木主体中切除材料。把深度（<code>Length</code>）设为 <code>12 mm</code>，确认后，底部的内腔就成形了。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_BottomPad.png" alt="对底面三组圆使用 Pocket 切除 12 mm 后，积木底部形成内腔"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_BottomPad.png" alt="对底面三组圆使用 Pocket 切除 12 mm 后，积木底部形成内腔"></span></label></p>
+<p><strong>15. 完成积木，按需要改色。</strong> 到这一步，2×4 积木已经建好。如果对默认颜色不满意，可以在属性区的 <code>View</code> 标签中修改显示颜色。外观只是显示设置，不会改变前面建立的尺寸、约束和特征关系。</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/FreeCAD_Exercise1_redBrick2.png" alt="完成后的 2×4 积木"><span class="img-wrapper"><img src="images/FreeCAD_Exercise1_redBrick2.png" alt="完成后的 2×4 积木"></span></label></p>
+<p>从欠约束的矩形到最后的底面内腔，模型一直沿着同一条主线生长：在已有面上画草图，用约束定好形状与位置，再添加或切除材料。顶面的圆和底面的圆并非游离的图形，它们通过附着面和外部几何，与前面的基础草图保持联系；因此修改前面的形状时，后续特征才能一起更新。</p>
+<h2 id="保留历史还是冻结历史"><a class="header" href="#保留历史还是冻结历史">保留历史，还是冻结历史</a></h2>
+<p>回看树视图会发现，建模历史已经积累了不少条目。它们很有价值：想回到任何一步查看或修改，展开树并编辑对应特征即可；改动一个早期特征后，它后面的步骤会依次重新计算。例如，把这块 2×4 积木改成 2×2，只需调整几个尺寸和阵列的实例数，用不着从头再画；同理，也能以它为起点设计更大的定制零件。参数化建模带来的灵活性，正体现在这些可以随需调整的步骤里。</p>
+<p>不过，历史并不总是要一直带着。假如要用这种积木搭一座城堡，同样的完整建模历史在文件里重复五百次，就显得累赘。保留历史，是为了以后还能改尺寸、改特征；如果只需要稳定不变的最终形状，就可以把历史冻结或摊平，让模型不再携带前面的建模步骤。有两种简单办法：</p>
+<ul>
+<li>使用 <code>Part</code> 工作台的 <code>Create simple copy</code>（简单副本），生成一个不再依赖原有历史的副本；之后可以删除整套旧历史。</li>
+<li>把零件导出为 STEP 文件，再重新导入。这样得到的是脱离原来建模步骤的几何结果。</li>
+</ul>
+<p>删掉原历史之前，应先确认新得到的副本已经存在且形状无误；若以后还想修改尺寸或阵列的实例数，保留历史的原模型仍然有用。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Modeling_for_product_design">Manual:Modeling for product design</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-7-章-用-python-创建和操作几何"><a class="header" href="#第-7-章-用-python-创建和操作几何">第 7 章 用 Python 创建和操作几何</a></h1>
+<p>前面几章已经认识了 FreeCAD 的各类工作台和工具。转到 Python 后，思路并没有改变：许多工作台——例如 Draft 工作台——都复用 Part 工作台提供的工具和几何类型。本章就在 Python 控制台或宏中直接使用 <code>Part</code> 模块，创建并操作这些几何。</p>
+<h2 id="从-import-part-开始"><a class="header" href="#从-import-part-开始">从 <code>import Part</code> 开始</a></h2>
+<p>在 Python 里使用 Part 几何，第一步相当于在图形界面中切换到 Part 工作台：导入 <code>Part</code> 模块。</p>
+<pre><code class="language-python">import Part
+</code></pre>
+<p>导入后，在 Python 控制台键入 <code>Part.</code>，通过随之弹出的自动补全窗口，就能浏览该模块可用的方法和属性。花一点时间浏览这份列表，你就能看到 <code>makeBox</code>、<code>makeCircle</code> 这类只需一行命令就能生成几何形状的便捷函数。许多函数还带有可选参数，可精确控制尺寸和位置。比如输入：</p>
+<pre><code class="language-python">Part.makeBox(3,5,7)
+</code></pre>
+<p>这条命令创建一个长方体（也可叫矩形棱柱，rectangular prism）：第一个参数 <code>3</code> 是沿 X 轴的长度，第二个参数 <code>5</code> 是沿 Y 轴的宽度，第三个参数 <code>7</code> 是沿 Z 轴的高度。控制台会显示类似 <code>&lt;Solid object at 0x5f43600&gt;</code> 的结果，其中的十六进制地址随运行环境而异。重要的是：已经有一个 Part 形状在内存中创建出来了。</p>
+<h2 id="内存中的形状与文档对象"><a class="header" href="#内存中的形状与文档对象">内存中的形状与文档对象</a></h2>
+<p><code>Part.makeBox()</code> 返回的是一个几何形状，它不会自动加入当前 FreeCAD 文档，也不会自动出现在模型树或三维视图里。此刻我们拥有的只是一个原始几何形状，而不是“文档里多了一个盒子”。</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>请始终区分两件事：“变量指向的形状”和“文档里的对象”。前者是内存里的几何数据，后者是文档树中的一个节点，拥有属性并能在界面上显示。给变量赋值不会创建文档对象；<code>addObject()</code> 创建的文档对象一开始也没有形状，直到你把形状赋给它的 <code>Shape</code>。</p>
+</blockquote>
+<p>FreeCAD 的一个基本设计是：文档对象（document object）与它所承载的几何彼此独立。文档对象是容器，它把形状保存在 <code>Shape</code> 属性中，还可以拥有其他属性。参数化对象（parametric object）则能在某个属性变化时动态重算自己的几何。例如，修改参数化长方体的长度属性，它会按新长度自动重新生成长方体。相比之下，由 <code>Part.makeBox()</code> 手工得到的形状不保存构造参数，也不会因其他属性改变而自动更新；只要不在程序中操作它，它就保持不变。也就是说，它是非参数化的静态结果。</p>
+<p>要把形状纳入当前文档，需要让它成为某个文档对象（例如 <code>Part::Feature</code>）的 <code>Shape</code>。先确认至少有一个文档处于打开状态，然后执行：</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>下面的操作要求当前有一个文档，<code>FreeCAD.ActiveDocument</code> 才会是可用的文档对象。如果在控制台里它返回 <code>None</code>，请先新建或打开一个文档。本章代码既可以在 Python 控制台中逐段运行，也可以保存为宏；若在控制台输入循环等多行语句，要按缩进书写，并如后文所述按两次 Enter 运行。</p>
+</blockquote>
+<pre><code class="language-python">boxShape = Part.makeBox(3,5,7)
+myObj = FreeCAD.ActiveDocument.addObject("Part::Feature","MyNewBox")
+myObj.Shape = boxShape
+FreeCAD.ActiveDocument.recompute()
+</code></pre>
+<p>逐句看这四行：</p>
+<ol>
+<li><code>boxShape = Part.makeBox(3,5,7)</code> 按长、宽、高分别为 3、5、7 的尺寸创建长方体，存入变量 <code>boxShape</code>。它仍然只存在于内存中。</li>
+<li><code>myObj = FreeCAD.ActiveDocument.addObject("Part::Feature", "MyNewBox")</code> 在当前活动文档中新建类型为 <code>Part::Feature</code>、名称为 <code>MyNewBox</code> 的文档对象，并交给变量 <code>myObj</code>。新对象随即出现在文档树中。<code>addObject()</code> 的第一个参数是对象类型，第二个参数是对象名称。</li>
+<li><code>myObj.Shape = boxShape</code> 把几何形状挂接到 <code>myObj</code> 的 <code>Shape</code> 属性上。<code>Shape</code> 和 <code>Height</code> 一样都是属性，区别在于它接受的是 Part 形状，而不是数字。这一步才把几何真正纳入文档。</li>
+<li><code>FreeCAD.ActiveDocument.recompute()</code> 让文档重新计算并刷新，使新对象及其几何出现在图形界面中。</li>
+</ol>
+<p>普通的 <code>Part::Feature</code> 是非参数化对象。它提供存放几何的位置和通用属性，但本身不保存“长度 3、宽度 5、高度 7”这样的构造参数，也不会在修改某个尺寸后重新生成形状；它保存的就是赋给它的那个形状。要得到尺寸可调的长方体，应使用 Part 工作台的参数化长方体，或者编写自己的参数化对象——后者正是下一章的主题。</p>
+<p>这并不是说 <code>Part::Feature</code> 没有用处。它适合承载已经算好的固定形状，也是脚本把内存形状交给界面显示的通用载体；只是它不会替你记住生成过程。</p>
+<p>给 <code>myObj.Shape</code> 赋值的方式，与修改其他属性（例如 <code>box.Height = 5</code>）没有本质区别。许多图形界面操作在脚本中也表现为“设置属性，再让文档重算”这两步。</p>
+<h2 id="part-形状的拓扑组成"><a class="header" href="#part-形状的拓扑组成">Part 形状的拓扑组成</a></h2>
+<p>前文介绍三维建模时，已经接触过形状的各个组成部分。在 Python 中，这些拓扑（topology）部件同样可以直接访问。一个 Part 形状总是提供下列属性：</p>
+<ul>
+<li><code>Vertexes</code>：三维空间中的点，定义几何的角点或端点。</li>
+<li><code>Edges</code>：连接两个顶点的直线或曲线。</li>
+<li><code>Wires</code>：由一条或多条首尾相连的边构成的开放或闭合环路。</li>
+<li><code>Faces</code>：由一条或多条线框围成的曲面。</li>
+<li><code>Shells</code>：由彼此相连的面组成的连续表面。</li>
+<li><code>Solids</code>：由一张或多张闭合的壳包围起来的三维体积。</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>属性名是 <code>Vertexes</code>，不是 <code>Vertices</code>；它保存的是顶点对象的列表。判断单个对象的类型则用 <code>ShapeType</code>，例如顶点返回 <code>Vertex</code>，边返回 <code>Edge</code>。写循环和判断时，请以 API 的拼写和返回值为准。</p>
+</blockquote>
+<p>这六个属性都是 Python 列表，可长可短，也可以为空，取决于所查看的形状。以刚才的长方体为例：它有 8 个 <code>Vertexes</code>、12 条 <code>Edges</code>、6 个 <code>Faces</code>、1 个 <code>Shell</code> 和 1 个 <code>Solid</code>；而一条直线段只有 2 个 <code>Vertexes</code> 和 1 个 <code>Edge</code>，其余列表为空。可以这样直接打印这些列表：</p>
+<pre><code class="language-python">print(boxShape.Vertexes)
+print(boxShape.Edges)
+print(boxShape.Wires)
+print(boxShape.Faces)
+print(boxShape.Shells)
+print(boxShape.Solids)
+</code></pre>
+<p>列表中的每个元素都是可以继续访问的形状对象。例如，遍历 <code>Faces</code>、逐个读取 <code>Area</code>，就能得到每个面的面积：</p>
+<pre><code class="language-python">for f in boxShape.Faces:
+    print(f.Area)
+</code></pre>
+<p>在 Python 控制台中输入这段循环时，循环体要缩进；写完最后一行后再按一次 Enter，留下空行，也就是常说的“按两次 Enter”，代码才会运行。长方体的六个面两两相对且全等，面积分别为 3×5=15、3×7=21 和 5×7=35，所以会得到两个 15、两个 21 和两个 35；输出顺序并不固定。</p>
+<p>同样，可以遍历每条边，打印它的起点和终点：</p>
+<pre><code class="language-python">for e in boxShape.Edges:
+    print("New edge")
+    print("Start point:")
+    print(e.Vertexes[0].Point)
+    print("End point:")
+    print(e.Vertexes[1].Point)
+</code></pre>
+<p><code>boxShape</code> 有一个 <code>Vertexes</code> 属性，它的每一条 <code>Edge</code> 也有自己的 <code>Vertexes</code> 属性。长方体的每条直边恰好有两个顶点，而整个长方体共有 8 个顶点；边上的顶点也属于长方体的顶点列表。不过不要把这个观察推广为“一条边永远有两个顶点”：完整圆只需要一个顶点，它的起点和终点重合。对这类闭合边使用 <code>Vertexes[1]</code> 就不合适，需要另找表示起止位置的方法。</p>
+<p><code>ShapeType</code> 用来判断一个形状属于哪个拓扑层次：</p>
+<pre><code class="language-python">print(boxShape.ShapeType)
+print(boxShape.Faces[0].ShapeType)
+print(boxShape.Vertexes[2].ShapeType)
+</code></pre>
+<p>第一行打印 <code>boxShape</code> 顶层形状的类型。它由 <code>Part.makeBox()</code> 创建为实体，因此输出 <code>Solid</code>。第二行访问 <code>Faces</code> 列表中的第一个面（索引 0），它是 <code>Face</code>；第三行访问 <code>Vertexes</code> 列表中的第三个顶点（索引 2），它是 <code>Vertex</code>。列表索引从 0 开始。</p>
+<h2 id="从顶点一步步构造实体"><a class="header" href="#从顶点一步步构造实体">从顶点一步步构造实体</a></h2>
+<p>Part 形状的层级可以概括为：顶点构成边，边连成线框，线框围出面，面拼成壳，闭合的壳围成实体，而各类形状又可以收进复合体。</p>
+<ol>
+<li><strong>顶点</strong>（<code>Vertex</code>）：最基础的几何元素，是空间中的一个点。</li>
+<li><strong>边</strong>（<code>Edge</code>）：由底层几何确定的一段直线或曲线。直线段通常由两个顶点确定；完整圆只需要一个顶点。</li>
+<li><strong>线框</strong>（<code>Wire</code>）：由一条或多条边连接而成，可以是闭合的，也可以是开放的。</li>
+<li><strong>面</strong>（<code>Face</code>）：由闭合线框围出的曲面。位于主边界内部的附加线框会成为面上的孔洞。</li>
+<li><strong>壳</strong>（<code>Shell</code>）：由若干彼此相连的面组成的连续表面。</li>
+<li><strong>实体</strong>（<code>Solid</code>）：当壳完全闭合、没有缺口并围出确定体积时，就可以形成实体。</li>
+<li><strong>复合体</strong>（<code>Compound</code>）：把任意数量、任意类型的形状——顶点、边、线框、面、壳或实体——收进同一个容器。复合体是多个形状的集合，其中的形状不必彼此接触。</li>
+</ol>
+<p>这解释了如何“从零搭出一个零件”：先有顶点，连成边，围成闭合线框，再构成面，拼成闭合的壳，最终得到实体。下面用一个完整例子走一遍这个过程。</p>
+<h3 id="底层几何与边不是一回事"><a class="header" href="#底层几何与边不是一回事">底层几何与边不是一回事</a></h3>
+<p>先看轮廓。要构造的平面形状由上下两条水平直线段和左右两条圆弧围成：上下是直线，左右两侧分别向外鼓出，最终形成一个封闭轮廓。</p>
+<p>第一步，创建四个基础点：</p>
+<pre><code class="language-python">V1 = FreeCAD.Vector(0,10,0)
+V2 = FreeCAD.Vector(30,10,0)
+V3 = FreeCAD.Vector(30,-10,0)
+V4 = FreeCAD.Vector(0,-10,0)
+</code></pre>
+<p>第二步，用两对点创建两条直线段：</p>
+<pre><code class="language-python">L1 = Part.LineSegment(V1,V2)
+L2 = Part.LineSegment(V4,V3)
+</code></pre>
+<p>这里没有显式创建 <code>Vertexes</code> 对象，而是直接把 <code>FreeCAD.Vector</code> 传给 <code>Part.LineSegment</code>。原因是此时得到的是底层几何，还不是真正的边。<code>Part.LineSegment</code>、<code>Part.Circle</code>、<code>Part.Arc</code>、<code>Part.Ellipse</code> 和 <code>Part.BSpline</code> 定义的是曲线本身；它们单独存在时只是几何定义，不会自动成为拓扑中的边。</p>
+<p>在 FreeCAD 中，边总是由这类底层几何构造而来，底层几何保存在边的 <code>Curve</code> 属性中。边可以看作对底层几何的一层包装：它赋予曲线拓扑身份和起止范围，同时仍引用原来的几何。有了边以后，通过 <code>Curve</code> 就能查看它包装的是什么。</p>
+<p>第三步，创建圆弧。一条圆弧由三个点确定：起点、终点，以及位于弧上、决定弯曲方向和弯曲程度的中间点。<code>Part.Arc</code> 正好接受这三个点：</p>
+<pre><code class="language-python">VC1 = FreeCAD.Vector(-10,0,0)
+C1 = Part.Arc(V1,VC1,V4)
+VC2 = FreeCAD.Vector(40,0,0)
+C2 = Part.Arc(V2,VC2,V3)
+</code></pre>
+<p><code>C1</code> 从 <code>V1</code> 出发，经过左侧的 <code>VC1</code>，在 <code>V4</code> 结束；<code>C2</code> 从 <code>V2</code> 出发，经过右侧的 <code>VC2</code>，在 <code>V3</code> 结束。它们与两条直线段一起，构成轮廓的四条边。</p>
+<p>第四步，把底层几何转成边。现在有两条直线段 <code>L1</code>、<code>L2</code> 和两条圆弧 <code>C1</code>、<code>C2</code>，用 <code>Part.Edge</code> 将它们包装为边：</p>
+<pre><code class="language-python">E1 = Part.Edge(L1)
+E2 = Part.Edge(L2)
+E3 = Part.Edge(C1)
+E4 = Part.Edge(C2)
+</code></pre>
+<p>有了边，就可以查看 <code>E1</code> 背后的几何：</p>
+<pre><code class="language-python">print(E1.Curve)
+</code></pre>
+<p>它显示构造 <code>E1</code> 时使用的直线段几何，而不是边的端点列表。类似地，<code>E3.Curve</code> 展示圆弧背后的几何定义。</p>
+<p>底层几何还提供等价的 <code>toShape()</code> 方法。下面四行可以代替上面的 <code>Part.Edge</code> 包装，得到同样的边：</p>
+<pre><code class="language-python">E1 = L1.toShape()
+E2 = L2.toShape()
+E3 = C1.toShape()
+E4 = C2.toShape()
+</code></pre>
+<p>两种写法任选其一，得到 <code>E1</code> 至 <code>E4</code> 后，后续步骤完全相同。</p>
+<p>第五步，把四条边连成线框。<code>Part.Wire</code> 接收边的列表，所以要注意方括号，更重要的是各边的连接顺序：</p>
+<pre><code class="language-python">W = Part.Wire([E1,E4,E2,E3])
+</code></pre>
+<p>列表中的边必须首尾相接。本例按 <code>E1</code>、<code>E4</code>、<code>E2</code>、<code>E3</code> 的顺序沿轮廓排列，构成一个闭合环路。构造完成后立即检查：</p>
+<pre><code class="language-python">print(W.isClosed())
+</code></pre>
+<p>它返回 <code>True</code> 或 <code>False</code>。只有闭合的线框才能用来创建面；如果得到 <code>False</code>，应回头检查取点、连接顺序以及是否有缺边，而不是急着进入下一步。确认闭合后，把这条线框交给 <code>Part.Face</code>：</p>
+<pre><code class="language-python">F = Part.Face(W)
+</code></pre>
+<p>这四条边都位于 Z=0 的平面上，且线框闭合，所以得到一个完整的面。若向 <code>Part.Face</code> 传入多条线框——一条主边界，几条位于其内部的线框——内部的线框就会成为面上的孔洞。</p>
+<h3 id="拉伸面得到实体线框得到壳"><a class="header" href="#拉伸面得到实体线框得到壳">拉伸：面得到实体，线框得到壳</a></h3>
+<p>第六步，把面 <code>F</code> 沿 +Z 方向拉伸 10 个单位：</p>
+<pre><code class="language-python">P = F.extrude(FreeCAD.Vector(0,0,10))
+</code></pre>
+<p>此时 <code>P</code> 已经是一个实体。检查它的类型：</p>
+<pre><code class="language-python">print(P.ShapeType)
+</code></pre>
+<p>输出为 <code>Solid</code>。对一张面进行拉伸，结果总是实体：面沿拉伸方向扫过，形成包含顶面、底面和侧面的封闭体积。</p>
+<p>如果改为拉伸线框本身，结果就不同了：</p>
+<pre><code class="language-python">S = W.extrude(FreeCAD.Vector(0,0,10))
+print(S.ShapeType)
+</code></pre>
+<p>这次输出 <code>Shell</code>。轮廓沿 Z 轴扫出的只是开放的壳：它有侧面，却没有封住上下两端的顶面和底面。因此 <code>S</code> 是一层缺少上下表面的壳，并不围成实心体积。两段代码的拉伸向量完全相同，区别只在于被拉伸的对象是面还是线框。</p>
+<p>回看这两次拉伸：<code>F</code> 是面，拉伸后得到实体；<code>W</code> 是线框，拉伸后得到的只是壳。输入对象的拓扑层次高一级，<code>extrude()</code> 给出的结果也相应高一级。可以顺便打印 <code>len(P.Faces)</code> 和 <code>len(S.Faces)</code>：前者为 6，包括上下两个端面和四个侧面；后者为 4，只有四个侧面。</p>
+<h3 id="把结果放进文档并显示"><a class="header" href="#把结果放进文档并显示">把结果放进文档并显示</a></h3>
+<p>现在有了最终实体 <code>P</code>。要把它显示在屏幕上，同样可以创建一个通用文档对象，再把形状赋给它的 <code>Shape</code>：</p>
+<pre><code class="language-python">myObj2 = FreeCAD.ActiveDocument.addObject("Part::Feature","My_Strange_Solid")
+myObj2.Shape = P
+FreeCAD.ActiveDocument.recompute()
+</code></pre>
+<p><code>Part</code> 模块还提供了一个更快的显示捷径，用来代替上面的操作：</p>
+<pre><code class="language-python">Part.show(P)
+</code></pre>
+<p><code>Part.show()</code> 会在当前文档中创建一个通用的 <code>Part::Feature</code> 对象，把形状挂到它的 <code>Shape</code> 上，并刷新文档。它还接受一个可选的名称参数，并会返回新创建的对象，例如：</p>
+<pre><code class="language-python">Part.show(P, "MyNamedSolid")
+</code></pre>
+<p>如果当前没有活动文档，<code>Part.show()</code> 会创建一份。需要完全掌控文档、对象类型和其他属性时，仍可使用上面的 <code>addObject()</code> 写法；只想快速显示或临时看一眼形状时，<code>Part.show()</code> 更省事。函数签名和说明可以在 Python 控制台里用 <code>help(Part.show)</code> 查看。</p>
+<p>写自己的脚本时，可以按固定顺序核对中间结果：点是 <code>Vector</code>，直线和圆弧是底层几何，包装后的结果是 <code>Edge</code>，连成线框后用 <code>isClosed()</code> 确认闭合，创建 <code>Face</code> 后再拉伸，最后用 <code>ShapeType</code> 检查得到的到底是 <code>Solid</code> 还是 <code>Shell</code>。出错时，往往是某一层的对象类型不对，或者线框没有真正闭合。</p>
+<h2 id="分清三个层次"><a class="header" href="#分清三个层次">分清三个层次</a></h2>
+<p>走完这个例子，可以把用到的对象分成三层：</p>
+<ul>
+<li><strong>底层几何</strong>：<code>Part.LineSegment</code>、<code>Part.Arc</code> 等，描述曲线“是什么”，它们保存在边的 <code>Curve</code> 属性中。</li>
+<li><strong>拓扑形状</strong>：<code>Part.Edge</code>、<code>Part.Wire</code>、<code>Part.Face</code>、<code>Part.Shell</code>、<code>Part.Solid</code>、<code>Part.Compound</code> 等。<code>boxShape</code>、<code>P</code>、<code>S</code> 都属于这一层，是内存中的形状对象，区别在于拓扑层次以及是否闭合。</li>
+<li><strong>文档对象</strong>：<code>myObj</code>、<code>myObj2</code>，由 <code>FreeCAD.ActiveDocument.addObject()</code> 创建，或由 <code>Part.show()</code> 代劳。它们拥有名称、<code>Shape</code> 等属性，并接入文档树与界面。</li>
+</ul>
+<p><code>Part.makeBox()</code> 这样的函数往往一步跨过好几层，直接给出可用的形状；手工构造则把每一步摊开，让你看清每一层在做什么。以后在脚本里得到一个形状时，不妨先问三个问题：它是底层几何，还是已经包装成边？它的顶层 <code>ShapeType</code> 是什么？它只存在于内存，还是已经挂到某个文档对象上？能回答这些问题，就能判断下一步该调用哪些方法，以及形状为什么可能没有显示出来。</p>
+<p>本章的形状都是脚本一步步显式重建出来的静态结果。下一章会把这种“手工重建形状”的方法封装成参数化对象：属性改变时重新执行这些构造步骤，让形状自动更新。关于 Part 形状脚本化的更多说明和示例，可以继续阅读上游的 <a href="https://wiki.freecad.org/Topological_data_scripting">Part scripting</a> 页面。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Creating_and_manipulating_geometry">Manual:Creating and manipulating geometry</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="第-8-章-创建自定义参数化对象"><a class="header" href="#第-8-章-创建自定义参数化对象">第 8 章 创建自定义参数化对象</a></h1>
+<p>上一章用 <code>Part</code> 模块手工构造几何，再把它赋给一个非参数化的文档对象。这种办法能够显示形状，但每次修改都意味着重新创建形状、重新赋值；尺寸一变，上一轮的构造代码就得从头再执行一次。</p>
+<p>参数化对象把这项工作交给了 FreeCAD：修改对象的某个属性后，它的形状会自动重新计算。内部并没有另一套几何魔法，仍然是按当前参数重新生成几何，再把结果写入 <code>Shape</code> 属性；区别在于，这个“重新生成”的步骤由对象的计算机制在需要时调用。换句话说，上一章的构造思路仍然有用，只是从今以后，发出“重新算一遍”指令的是属性变化，而不是使用者每次亲自动手。本章就用 Python 写出这样一个对象，用一个可调长宽的矩形面把整个过程串起来。</p>
+<h2 id="python-参数化对象的两个部分"><a class="header" href="#python-参数化对象的两个部分">Python 参数化对象的两个部分</a></h2>
+<p>在 Python 中，自定义参数化对象通常写成一个类：<code>__init__</code> 负责声明参数，<code>execute</code> 负责在对象需要更新时根据参数重建形状。最基本的结构如下：</p>
+<pre><code class="language-python">class myParametricObject:
+
+    def __init__(self, obj):
+        obj.Proxy = self
+        obj.addProperty("App::PropertyFloat", "MyLength")
+        ...
+
+    def execute(self,obj):
+        print ("Recalculating the shape...")
+        print ("The value of MyLength is:")
+        print (obj.MyLength)
+        ...
+</code></pre>
+<p><code>__init__</code> 在类被实例化时运行。这里传入的 <code>obj</code> 是 FreeCAD 文档对象，而在 Python 一侧，<code>self</code> 是正在创建的那个实例。<code>obj.Proxy = self</code> 把二者关联起来：文档对象记住自己的 Python 逻辑在哪里，FreeCAD 在需要重算时便能通过 <code>Proxy</code> 调用这个实例的 <code>execute</code>。接下来，<code>obj.addProperty(...)</code> 声明对象自己的属性。示例中的 <code>"App::PropertyFloat"</code> 指定属性类型为浮点数，<code>"MyLength"</code> 是属性名。这些属性既是计算形状的参数，也会出现在属性视图中，供人查看和修改。</p>
+<p>同一个类可以为文档创建多个对象。每调用一次 <code>ParamRectangle.ParametricRectangle(myObj)</code>，都会为传入的文档对象建立一个独立的 Python 实例；尺寸等属性值则保存在各自的文档对象上。于是，一份类定义提供计算规则，而文档里的每个对象仍可拥有不同的长宽。这也说明了 <code>execute</code> 为什么同时需要 <code>self</code> 和 <code>obj</code>：计算逻辑在 Python 实例上，要读写的属性和形状却在文档对象上。</p>
+<p>属性并不只有浮点数一种，FreeCAD 还提供字符串、几何、材料等类型。在一个已经打开文档的 Python 控制台里，可以查询 <code>Part::FeaturePython</code> 支持哪些属性类型：</p>
+<pre><code class="language-python">FreeCAD.ActiveDocument.addObject("Part::FeaturePython", "dummy").supportedProperties()
+</code></pre>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>上面这条语句会在当前文档中新建一个名为 <code>dummy</code> 的 <code>Part::FeaturePython</code> 对象，仅用于查看 <code>supportedProperties()</code> 返回的类型列表。查询完如果不需要它，可以再删掉。</p>
+</blockquote>
+<p>类的另一项核心是 <code>execute(self, obj)</code>。当对象的属性发生变化，对象被标记为需要重算（recompute）后，FreeCAD 会调用它。<code>obj</code> 仍是那个文档对象：从它身上读取 <code>Length</code>、<code>Width</code> 等当前属性值，再通过 <code>obj.Shape = myNewShape</code> 把新形状交还给对象。至于把构造几何的代码放在这里、而不是放进 <code>__init__</code>，原因很直接：初始化只在创建对象时发生一次，尺寸却会在之后反复修改；只有每次重算都会被调用的 <code>execute</code>，才能让 <code>Shape</code> 跟得上这些修改。至于何时重算、何时把变化反映到界面，则由 FreeCAD 安排；我们只需保证这个方法总能算出与当前参数相符的形状。</p>
+<p>还有一步与界面显示有关：创建对象后要写 <code>myObj.ViewObject.Proxy = 0</code>。<code>ViewObject</code> 是对象在三维视图中的呈现部分，<code>ViewObject.Proxy</code> 可以让自定义的视图提供程序（ViewProvider）接管它。本例没有编写自己的 <code>ViewProvider</code>，因此把这个属性置为 <code>0</code>，让对象采用 FreeCAD 默认的视图处理方式。如果以后另行编写了 ViewProvider 来管理外观，就不需要使用这一默认设置。</p>
+<h2 id="完整示例parametricrectangle"><a class="header" href="#完整示例parametricrectangle">完整示例：ParametricRectangle</a></h2>
+<p>下面让对象拥有 <code>Length</code> 和 <code>Width</code> 两个浮点属性，用它们构造一个矩形面。对象还有一个不必声明就存在的 <code>Placement</code>：所有几何对象默认都带有它。算出矩形面后，代码会把对象当前的 <code>Placement</code> 复制给面，于是用户可以在属性里移动或旋转矩形，而不只是改长宽。</p>
+<p>这个例子的结构会在许多自定义对象中反复出现：<code>__init__</code> 声明要暴露给用户的参数，<code>execute</code> 读取这些参数并用 <code>Part</code> 重建形状。换一类属性、换一种几何构造方法，就能封装出别的参数化零件；变化的只是参数和构造代码，框架约定的入口仍是这两个方法。</p>
+<pre><code class="language-python">class ParametricRectangle:
+
+    def __init__(self,obj):
+        obj.Proxy = self
+        obj.addProperty("App::PropertyFloat", "Length")
+        obj.addProperty("App::PropertyFloat", "Width")
+
+    def execute(self, obj):
+        # We need to import the FreeCAD module here too, because we might be running out of the Console
+        # (in a macro, for example) where the FreeCAD module has not been imported automatically:
+        import FreeCAD
+        import Part
+
+        # First we need to make sure the values of Length and Width are not 0
+        # otherwise Part.LineSegment will complain that both points are equal:
+        if (obj.Length == 0) or (obj.Width == 0):
+            # If yes, exit this method without doing anything:
+            return
+
+        # We create 4 points for the 4 corners:
+        v1 = FreeCAD.Vector(0, 0, 0)
+        v2 = FreeCAD.Vector(obj.Length, 0, 0)
+        v3 = FreeCAD.Vector(obj.Length,obj.Width, 0)
+        v4 = FreeCAD.Vector(0, obj.Width, 0)
+
+        # We create 4 edges:
+        e1 = Part.LineSegment(v1, v2).toShape()
+        e2 = Part.LineSegment(v2, v3).toShape()
+        e3 = Part.LineSegment(v3, v4).toShape()
+        e4 = Part.LineSegment(v4, v1).toShape()
+
+        # We create a wire:
+        w = Part.Wire([e1, e2, e3, e4])
+
+        # We create a face:
+        f = Part.Face(w)
+
+        # All shapes have a Placement too. We give our shape the value of the placement
+        # set by the user. This will move/rotate the face automatically.
+        f.Placement = obj.Placement
+
+        # All done, we can attribute our shape to the object!
+        obj.Shape = f
+</code></pre>
+<p><code>execute</code> 一开始又导入了一次 <code>FreeCAD</code> 和 <code>Part</code>。这是因为这段代码不只在已经预先导入模块的 Python 控制台里运行，也可能从宏启动；在那些环境中不能假设模块已经自动导入。紧接着的检查同样重要：新建对象时 <code>Length</code> 和 <code>Width</code> 的初值都是 <code>0</code>，此时相邻顶点的坐标会重合，<code>Part.LineSegment</code> 会因两个端点相同而报错。所以任一属性为零，方法就立即 <code>return</code>，不生成任何几何。</p>
+<p>长宽都非零后，代码按同一个套路构造矩形：<code>v1</code> 到 <code>v4</code> 是四个角点，<code>Part.LineSegment(v1, v2).toShape()</code> 把每一对相邻点变成一条边，四条边按顺序组成封闭的线框（wire）<code>w</code>，再由 <code>Part.Face(w)</code> 得到矩形面 <code>f</code>。四个点的 <code>z</code> 坐标都是 <code>0</code>，又按顺序首尾相接，所以得到的是局部 XY 平面上的封闭矩形。随后，<code>f.Placement = obj.Placement</code> 把文档对象的位置和旋转复制到这个面上。最后一行 <code>obj.Shape = f</code> 把算好的面写回对象，它才是本次重算的最终产物。</p>
+<p>之后再修改任一参与计算的属性，FreeCAD 会再次调用 <code>execute</code>：重新取四个点，重建四条边、线框和面，再把新面赋给 <code>obj.Shape</code>。它并不是去拉伸上一次的旧面，而是按新参数把整个形状重新算一遍。这正是“参数化”在内部的实际含义，也与上一章手工做的步骤一一对应。</p>
+<p>如果想看更复杂的对象怎样组织属性与几何代码，原文还指向 wiki 的 <a href="https://wiki.freecad.org/Scripted_objects">Scripted objects</a> 页面和 FreeCAD 源码中的 <a href="https://github.com/FreeCAD/FreeCAD/blob/master/src/Mod/TemplatePyMod/FeaturePython.py">FeaturePython.py</a>。本章只需先把矩形这一个例子走通。</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p><code>Placement</code> 已经由几何对象自带，不要在 <code>__init__</code> 里再 <code>addProperty</code> 声明一次。矩形面先在局部坐标里按 <code>Length</code>、<code>Width</code> 生成，位置与旋转则来自 <code>f.Placement = obj.Placement</code>。因此修改 <code>Placement</code> 后，只需让对象再次重算，不必手工重造面。</p>
+</blockquote>
+<h2 id="保存为模块并创建对象"><a class="header" href="#保存为模块并创建对象">保存为模块并创建对象</a></h2>
+<p>与其把类粘贴进控制台，不如把定义保存下来，方便以后导入、修改和复用。原文的做法是新建一个名为 <code>ParamRectangle</code> 的宏（菜单 <code>Macro → Macros → Create</code>），但 FreeCAD 宏默认使用 <code>.FCMacro</code> 扩展名，Python 的 <code>import</code> 并不直接识别它。可以在文件资源管理器里把 <code>ParamRectangle.FCMacro</code> 重命名为 <code>ParamRectangle.py</code>；宏目录的位置可从 <code>Tools → Macros</code> 查看。另一种办法是让这个文件位于 Python 的模块搜索路径中，使 <code>import ParamRectangle</code> 能找到名为 <code>ParamRectangle</code> 的模块。关键不在于某个固定目录，而在于导入名能与 <code>.py</code> 文件对应。重命名不会改动代码内容，只是让文件能被 Python 当作模块导入；无论采用哪种办法，最终都要能以 <code>ParamRectangle.ParametricRectangle</code> 这个名称访问类。</p>
+<p>准备好模块后，在 Python 控制台执行：</p>
+<pre><code class="language-python">import ParamRectangle
+</code></pre>
+<p>导入成功时不会有对话框弹出，这一步只是把类定义载入当前 Python 会话。如果提示找不到模块，就回到上一步检查文件名、扩展名或模块搜索路径，而不是把类代码重新粘贴到控制台应付过去。现在可以检查模块里是否包含刚才定义的 <code>ParametricRectangle</code> 类了。接着，用这个类创建一个真正的文档对象：</p>
+<pre><code class="language-python">myObj = FreeCAD.ActiveDocument.addObject("Part::FeaturePython", "Rectangle")
+ParamRectangle.ParametricRectangle(myObj)
+myObj.ViewObject.Proxy = 0 # This is mandatory unless we code the ViewProvider too.
+FreeCAD.ActiveDocument.recompute()
+</code></pre>
+<p>这四行各自完成一件事：</p>
+<ul>
+<li><code>addObject("Part::FeaturePython", "Rectangle")</code> 在当前活动文档中创建名为 <code>Rectangle</code> 的对象。这里用的是 <code>Part::FeaturePython</code>，而不是前几章的 <code>Part::Feature</code>，因为前者允许我们通过 Python 定义自己的参数化行为。执行前需要已有活动文档；若刚打开 FreeCAD 还没有文档，应先新建一个。</li>
+<li><code>ParamRectangle.ParametricRectangle(myObj)</code> 把文档对象交给类，运行 <code>__init__</code>：挂上 <code>Proxy</code>，并声明 <code>Length</code> 和 <code>Width</code> 属性。</li>
+<li><code>myObj.ViewObject.Proxy = 0</code> 让视图使用 FreeCAD 的默认处理方式；原因如前所述，本例没有自定义 ViewProvider。</li>
+<li><code>recompute()</code> 请求文档重算。FreeCAD 会调用 <code>execute</code>，本次由于两个属性还是 <code>0</code>，它提前返回，所以屏幕上暂时看不到矩形面。</li>
+</ul>
+<p>要让矩形出现，必须在重算前把两个尺寸改成非零值。可在属性编辑器中修改，也可在控制台继续输入（这里只是举例）：</p>
+<pre><code class="language-python">myObj.Length = 30
+myObj.Width = 20
+FreeCAD.ActiveDocument.recompute()
+</code></pre>
+<p>再次重算后，<code>execute</code> 就能根据新长宽构造矩形面并赋给 <code>obj.Shape</code>。这时视图中会出现矩形面：它先在局部 XY 平面上生成，再按对象的 <code>Placement</code> 摆放。如果此时仍没看到东西，不必急着怀疑导入或类定义有错，先检查是不是某个尺寸还为零，让 <code>execute</code> 按设计提前返回了。对象一旦创建成功，以后调整形状就不必再执行 <code>addObject</code> 或重新实例化类：修改属性、触发重算，已有对象就会更新自己的 <code>Shape</code>。</p>
+<h2 id="分享文档时也要分享定义代码"><a class="header" href="#分享文档时也要分享定义代码">分享文档时，也要分享定义代码</a></h2>
+<p>有一件事在分发文件时特别重要：用自定义 Python 类创建参数化对象后，定义这些对象的 Python 代码不会随文档一起保存到 <code>.FCStd</code> 文件里。文档仍然保存着对象、自定义属性的值以及上次算出的形状，但让参数继续驱动形状的类定义需要另外提供。这是有意的安全设计。假如 <code>.FCStd</code> 可以内嵌并执行 Python 代码，恶意分子就可能借文件传播有害脚本，危害接收者的计算机。因此，接收者必须也能获得定义这些对象的代码；否则，即使拿到了文档，FreeCAD 也不知道怎样按原来的逻辑重新计算或操作这些对象。</p>
+<p>最简单的准备方式是把 Python 代码保存为宏文件，例如前面的 <code>ParamRectangle.py</code>，发送 <code>.FCStd</code> 时把宏一并附上。除文件本身之外，交付时最好说明文档依赖哪个宏，以及接收者应把它作为模块导入还是作为宏运行。若随意改变模块名或类名，文档中记录的关联就可能对不上；因此分发时沿用原来的 <code>ParamRectangle</code> 与 <code>ParametricRectangle</code> 名称最稳妥。也可以把宏发布到 FreeCAD 的宏仓库（macros repository），让别人自行下载安装，其他用户也能查看、学习或改编这个工具。对本章的例子来说，只交付文档是不够的：接收者还需要取得 <code>ParamRectangle.py</code>，并能按导入或运行宏的方式使用它，文档中的自定义矩形对象才具备原来的参数化行为。</p>
+<p>因此，分发前可以逐项确认：类定义完整保存在名称清楚的宏或模块中；宏与文档一起交付，或提供了可靠的下载位置；文档依赖的模块名、类名与代码一致；接收者清楚该怎样导入或运行它。这样才能让拿到文档的人重新得到对象的计算逻辑，而不只是看到一个无法更新的结果。</p>
+<h2 id="导入即创建或做成工具栏按钮"><a class="header" href="#导入即创建或做成工具栏按钮">导入即创建，或做成工具栏按钮</a></h2>
+<p>如果不想每次手工输入创建对象的四条语句，可以把这四行移到 <code>ParamRectangle.py</code> 的末尾，紧跟在 <code>ParametricRectangle</code> 类定义结束之后（可以在宏编辑器里完成）。这样，当模块被导入并执行时，导入动作本身就会创建、初始化并重算一个对象。需要注意，Python 会缓存已经导入的模块，在同一会话中再次执行 <code>import ParamRectangle</code> 不会重新运行模块末尾的创建语句；让模块重新执行时才会再次创建对象。</p>
+<p>还可以把这个宏做成按钮：打开 <code>Tools → Customize</code>，在 <code>Macros</code> 页选择 <code>ParamRectangle.py</code>，按需填写说明后点击 <code>Add</code>；再切到 <code>Toolbars</code> 页，在所选工作台或全局下新建一个自定义工具栏，把这个宏加进去。之后点击新按钮就会运行宏并创建对象。直接运行宏每次都会重新执行整个文件，放在末尾的创建语句自然也会再次运行，按钮因此能反复新建对象；前面提到的模块缓存，只针对同一会话里重复的 <code>import</code>。按照本章的初始值，按钮创建的对象仍需把 <code>Length</code> 和 <code>Width</code> 设为非零，才会显示矩形面。</p>
+<p>原文最后提醒，分发用这种方式创建的文件时，接收者同样要安装对应的 <code>ParamRectangle.py</code> 宏。无论是从控制台导入、直接把创建语句放在模块末尾，还是做成工具栏按钮，可移植的前提都相同：定义对象的 Python 代码要能随需求一起交付并加载。</p>
+<blockquote>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:Creating_parametric_objects">Manual:Creating parametric objects</a></p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="附录-a-工作台速览"><a class="header" href="#附录-a-工作台速览">附录 A 工作台速览</a></h1>
+<p>FreeCAD 用工作台（workbench）按任务组织工具：一个工作台把完成某类任务所需的工具集中到一个界面中。切换工作台时，工具栏、菜单等界面元素会换成新工作台的，但文档里的实际内容不会改变；例如可以先在 <code>Draft</code> 工作台画二维形状，再到 <code>Part</code> 工作台继续处理。界面上的工作台选择器负责切换当前工作台，当前选择决定了哪些工具显示在界面中。</p>
+<p>工作台与模块（Module）不是同义词：模块是任何为 FreeCAD 增加功能的扩展，工作台则是自带菜单和工具栏等界面的一类模块。因此每个工作台都是模块，但并非每个模块都是工作台。同一个文档可以容纳来自不同工作台的对象；工作台只是工具的分组方式，不改变文档本身。</p>
+<p>下表按英文名排序列出 FreeCAD 1.0 时期随安装提供的内置工作台；社区另有许多外部工作台，不在此表内。不同版本、安装组件或平台下，可见的工作台可能略有不同。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>工作台</th><th>用途</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Assembly</code></td><td>构建并求解机械装配体；1.0 起提供。</td></tr>
+<tr><td><code>BIM</code></td><td>处理建筑构件并创建建筑信息模型（BIM）；它合并了 <code>Arch</code> 工作台和原先外置的 <code>BIM</code> 工作台。</td></tr>
+<tr><td><code>CAM</code></td><td>生成 G 代码（G-Code）指令；0.21 及以前称 <code>Path</code>。</td></tr>
+<tr><td><code>Draft</code></td><td>绘制二维图形，并进行基本的二维、三维 CAD 操作。</td></tr>
+<tr><td><code>FEM</code></td><td>提供有限元分析（FEA）的工作流程。</td></tr>
+<tr><td><code>Inspection</code></td><td>提供检查形状的专用工具；仍在早期开发阶段。</td></tr>
+<tr><td><code>Material</code></td><td>管理 FreeCAD 的材料系统；1.0 起提供。</td></tr>
+<tr><td><code>Mesh</code></td><td>处理三角网格。</td></tr>
+<tr><td><code>OpenSCAD</code></td><td>与 OpenSCAD 互操作，并修复构造实体几何（CSG）的模型历史。</td></tr>
+<tr><td><code>Part</code></td><td>处理几何基本体，并进行布尔运算。</td></tr>
+<tr><td><code>PartDesign</code></td><td>从草图构建实体零件，按特征逐步累积。</td></tr>
+<tr><td><code>Points</code></td><td>处理点云。</td></tr>
+<tr><td><code>Reverse Engineering</code></td><td>提供把形状、实体或网格转换为 FreeCAD 可用的参数化特征的专用工具。</td></tr>
+<tr><td><code>Robot</code></td><td>研究机器人运动；目前无人维护。</td></tr>
+<tr><td><code>Sketcher</code></td><td>创建和处理受几何约束的二维草图，常用来为其他工作台生成三维形状提供轮廓。</td></tr>
+<tr><td><code>Spreadsheet</code></td><td>创建和处理电子表格数据。</td></tr>
+<tr><td><code>Surface</code></td><td>创建和修改曲面。</td></tr>
+<tr><td><code>TechDraw</code></td><td>从三维模型生成工程图；接替旧的 <code>Drawing</code> 工作台。</td></tr>
+<tr><td><code>Test Framework</code></td><td>调试 FreeCAD。</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="名称与版本说明"><a class="header" href="#名称与版本说明">名称与版本说明</a></h2>
+<p>名称上，<code>PartDesign</code> 在上游的部分页面或界面里也可能写作 <code>Part Design</code>，<code>Test Framework</code> 有时简写为 <code>Test</code>；两组名称各指同一个工作台。本书正文统一使用 <code>PartDesign</code> 和 <code>Test Framework</code>。另外，<code>Std Base</code> 不算工作台，而是各工作台通用的标准命令集合。切换工作台不会改变文档里已经建立的对象，也不会改变它们之间的依赖关系。</p>
+<h2 id="初学怎么选"><a class="header" href="#初学怎么选">初学怎么选</a></h2>
+<p>初学时可先从几种常用工作台入手：用 <code>Sketcher</code> 绘制受约束的草图，用 <code>PartDesign</code> 把草图变成特征累积的实体，用 <code>Part</code> 处理基本体和布尔运算，用 <code>Draft</code> 画二维图形。需要网格、点云、建筑、仿真、加工或出图时，再从表中找到对应的工作台。有些工具会出现在不止一个工作台里，例如 <code>Sketcher</code> 的工具在 <code>PartDesign</code> 中也能使用。工具栏和工作台都可以按习惯定制；初学时不必记住每个工具属于哪个工作台，按任务查找即可。</p>
+<p><strong>原文依据</strong>：<a href="https://wiki.freecad.org/Manual:The_FreeCAD_Interface">Manual:The FreeCAD Interface</a>、<a href="https://wiki.freecad.org/Workbenches">Workbenches</a></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="附录-b-术语与命令对照"><a class="header" href="#附录-b-术语与命令对照">附录 B 术语与命令对照</a></h1>
+<p>下表收录本书正文和 FreeCAD 初学者常遇到的英文词与命令。“本书用法”给出正文采用的中文写法；界面翻译随版本和语言包变化，英文名是核对依据。反引号中的英文名按原样书写，命令、类型和 Python 代码标识符不要译成中文。</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>英文</th><th>本书用法</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td><code>workbench</code></td><td>工作台</td><td>按任务组织的工具集合。切换工作台只改变工具栏、菜单等界面，不改变文档内容。</td></tr>
+<tr><td><code>Module</code></td><td>模块</td><td>FreeCAD 的任意扩展；工作台是自带菜单和工具栏的一种模块，二者不完全等同。</td></tr>
+<tr><td><code>Part</code></td><td><code>Part</code> 工作台；Part 几何</td><td>既指以独立实体和布尔运算工作的 <code>Part</code> 工作台，也指 <code>Part</code> 模块及其几何；需看上下文。</td></tr>
+<tr><td><code>PartDesign</code></td><td><code>PartDesign</code> 工作台</td><td>以特征累积方式从草图构建实体的工作台；上游英文也写作 <code>Part Design</code>。</td></tr>
+<tr><td><code>Sketcher</code></td><td><code>Sketcher</code> 工作台</td><td>创建、约束和编辑二维草图的工作台；其工具也出现在 <code>PartDesign</code> 中。</td></tr>
+<tr><td><code>sketch</code></td><td>草图</td><td>由直线段、圆弧、椭圆等二维几何元素及约束组成的轮廓，是许多三维操作的起点。</td></tr>
+<tr><td><code>constraint</code></td><td>约束</td><td>限制几何对象自由度的规则，分为几何约束和尺寸约束。</td></tr>
+<tr><td><code>degrees of freedom (DoF)</code></td><td>自由度</td><td>草图仍可独立变化的程度，例如一条无约束线段有 4 个自由度；降为 0 时即完全约束。</td></tr>
+<tr><td><code>under-constrained</code></td><td>欠约束</td><td>尚未完全约束，还有自由度，几何仍可移动或改变。</td></tr>
+<tr><td><code>fully constrained</code></td><td>完全约束</td><td>草图的自由度已被约束全部消除，各个点都不能再自由移动。</td></tr>
+<tr><td><code>over-constrained</code></td><td>过约束</td><td>约束多于实际需要，出现冗余或冲突，<code>FreeCAD</code> 会给出提示。</td></tr>
+<tr><td><code>Body</code></td><td>实体（<code>Body</code>）</td><td><code>PartDesign</code> 中容纳一个零件全部累积特征的对象容器，并定义该零件的局部坐标系；它是对象容器，不同于泛指的三维实体。</td></tr>
+<tr><td><code>Solid</code></td><td>几何实体（<code>Solid</code>）</td><td><code>Part</code> 形状中的拓扑类型，由一张或多张闭合的壳围成，具有体积；不要与 <code>Body</code> 容器混淆。</td></tr>
+<tr><td><code>Feature</code></td><td>特征</td><td><code>PartDesign</code> 中以前面结果为基础累积的一步建模操作，多数是添加或去除材料，如 <code>Pad</code>、<code>Pocket</code>。</td></tr>
+<tr><td><code>Pad</code></td><td>凸台（拉伸）</td><td><code>PartDesign</code> 中把草图拉伸以添加材料的特征，与草图保持关联。</td></tr>
+<tr><td><code>Pocket</code></td><td>挖槽（挖除）</td><td><code>PartDesign</code> 中与 <code>Pad</code> 相对的减材特征，用草图轮廓从已有实体上切除材料。</td></tr>
+<tr><td><code>Linear pattern</code></td><td>线性阵列</td><td><code>PartDesign</code> 中沿一个方向重复所选特征的工具。</td></tr>
+<tr><td><code>Extrude</code></td><td>拉伸（<code>Extrude</code>）</td><td><code>Part</code> 工作台中把平面或轮廓拉伸成形体的命令；<code>PartDesign</code> 中相近的加材操作是 <code>Pad</code>。</td></tr>
+<tr><td><code>Revolve</code></td><td>旋转（<code>Revolve</code>）</td><td><code>Part</code> 工作台中把非实心对象绕轴旋转成实体的命令；<code>PartDesign</code> 中对应 <code>Revolution</code>。</td></tr>
+<tr><td><code>document object</code></td><td>文档对象</td><td>文档中的对象（如 <code>Part::Feature</code>），带有属性；它承载几何，但与几何 <code>Shape</code> 是两回事。</td></tr>
+<tr><td><code>Shape</code></td><td>形状（<code>Shape</code>）</td><td>顶点、边、面、壳、实体等几何数据；在代码中是文档对象的 <code>Shape</code> 属性。</td></tr>
+<tr><td><code>Placement</code></td><td>位置与朝向（<code>Placement</code>）</td><td>对象或形状在三维空间中的平移和旋转；在代码中通过 <code>Placement</code> 属性读写。</td></tr>
+<tr><td><code>property</code></td><td>属性</td><td>文档对象保存参数的数据项；可用 <code>addProperty</code> 自定义，在属性编辑器中查看。</td></tr>
+<tr><td><code>Proxy</code></td><td>代理（<code>Proxy</code>）</td><td>Python 自定义对象将类实例赋给 <code>obj.Proxy</code>，对象需要重算时便会调用该类的 <code>execute</code>。</td></tr>
+<tr><td><code>macro</code></td><td>宏</td><td>可保存、可重复运行的 Python 小程序，常以 <code>.FCMacro</code> 文件保存，也可做成工具按钮。</td></tr>
+<tr><td><code>recompute</code></td><td>重算</td><td>让对象依据当前属性重新生成几何；可用 <code>Edit → Recompute</code> 或 <code>FreeCAD.ActiveDocument.recompute()</code>。</td></tr>
+<tr><td><code>Python console</code></td><td>Python 控制台</td><td>输入并执行 Python 代码、显示命令输出的内置面板。</td></tr>
+<tr><td><code>Dependency graph</code></td><td>依赖图</td><td>显示对象之间的依赖关系；可从 <code>Tools → Dependency Graph</code> 查看，依赖不能成环。</td></tr>
+<tr><td><code>Task panel</code></td><td>任务面板</td><td>当前命令的交互区域，用来填写参数、确认或关闭操作。</td></tr>
+<tr><td><code>Tree view</code></td><td>树视图</td><td>按层级显示文档对象和建模历史，可在此选择和编辑对象。</td></tr>
+<tr><td><code>Property editor</code></td><td>属性编辑器（属性区、属性视图）</td><td>查看和编辑所选对象的属性，分为 <code>Data</code>（数据）与 <code>View</code>（显示）两组。</td></tr>
+<tr><td><code>Navigation Cube</code></td><td>导航立方体</td><td>默认位于三维视图右上角，用来切换视角和旋转视图。</td></tr>
+<tr><td><code>Selection view</code></td><td>选择视图</td><td>显示当前选中的对象或子元素（顶点、边、面），也可按名称搜索并选择对象。</td></tr>
+<tr><td><code>Report view</code></td><td>报告视图</td><td>显示消息、警告和错误的面板。</td></tr>
+<tr><td><code>Addon Manager</code></td><td>附加组件管理器</td><td>在 FreeCAD 内查找并安装社区附加组件的工具，位于 <code>Tools → Addon Manager</code>。</td></tr>
+<tr><td><code>Addon</code></td><td>附加组件</td><td>由社区提供、可安装到 FreeCAD 的扩展，如宏和外部工作台。</td></tr>
+</tbody>
+</table>
+</div>
+<p>本表主要依据第 3–8 章用词和上游英文页面整理（来源见<a href="#附录-c-来源与许可">附录 C</a>）；它是编辑整理的初学对照，不是 FreeCAD 官方术语表。</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="附录-c-来源与许可"><a class="header" href="#附录-c-来源与许可">附录 C 来源与许可</a></h1>
+<h2 id="英文底本"><a class="header" href="#英文底本">英文底本</a></h2>
+<p>本书的英文原文来自 <a href="https://github.com/Reqrefusion/FreeCAD-Documentation-Project">FreeCAD-Documentation-Project</a> 仓库 <code>wiki/</code> 根目录下的英文 <code>.wikitext</code> 页面。写作时固定的快照是：</p>
+<ul>
+<li>提交：<code>943890abf5c6a0eb740a284904ecce749261999f</code></li>
+<li>提交日期：2026-11-27</li>
+<li>快照目录：<a href="https://github.com/Reqrefusion/FreeCAD-Documentation-Project/tree/943890abf5c6a0eb740a284904ecce749261999f/wiki">查看该提交的 <code>wiki/</code></a></li>
+</ul>
+<p>该快照的 <code>wiki/</code> 根目录有 7,085 个英文页面，加上翻译目录和图片等资源共有 39,107 个跟踪文件。本书是首卷选编，只取其中适合作为入门读物的核心页面；正文的改动不是上游页面的字面复制。</p>
+<p>本书实际使用到的 12 个英文页面另存于项目内的 <code>sources/english/</code>，文件名和内容与上述提交一致，方便逐页对照。</p>
+<h2 id="章节对应表"><a class="header" href="#章节对应表">章节对应表</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>本书章节</th><th>英文原文页面</th></tr>
+</thead>
+<tbody>
+<tr><td>第 1 章 认识 FreeCAD</td><td><a href="https://wiki.freecad.org/Manual:Introduction">Manual:Introduction</a>、<a href="https://wiki.freecad.org/Manual:What_is_FreeCAD">Manual:What is FreeCAD</a></td></tr>
+<tr><td>第 2 章 安装与初次配置</td><td><a href="https://wiki.freecad.org/Manual:Installing">Manual:Installing</a></td></tr>
+<tr><td>第 3 章 界面与工作台</td><td><a href="https://wiki.freecad.org/Manual:The_FreeCAD_Interface">Manual:The FreeCAD Interface</a></td></tr>
+<tr><td>第 4 章 观察、导航与选择</td><td><a href="https://wiki.freecad.org/Manual:Navigating_in_the_3D_View">Manual:Navigating in the 3D View</a></td></tr>
+<tr><td>第 5 章 文档、参数化对象与依赖关系</td><td><a href="https://wiki.freecad.org/Manual:The_FreeCAD_document">Manual:The FreeCAD document</a>、<a href="https://wiki.freecad.org/Manual:Parametric_objects">Manual:Parametric objects</a></td></tr>
+<tr><td>第 6 章 从草图到零件：2×4 积木</td><td><a href="https://wiki.freecad.org/Manual:Modeling_for_product_design">Manual:Modeling for product design</a></td></tr>
+<tr><td>第 7 章 用 Python 创建和操作几何</td><td><a href="https://wiki.freecad.org/Manual:Creating_and_manipulating_geometry">Manual:Creating and manipulating geometry</a></td></tr>
+<tr><td>第 8 章 创建自定义参数化对象</td><td><a href="https://wiki.freecad.org/Manual:Creating_parametric_objects">Manual:Creating parametric objects</a></td></tr>
+<tr><td>附录 A 工作台速览</td><td><a href="https://wiki.freecad.org/Workbenches">Workbenches</a>、<a href="https://wiki.freecad.org/Manual:The_FreeCAD_Interface">Manual:The FreeCAD Interface</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>附录 B 是依据上述页面的用词整理的编辑资料，不是独立的上游页面。</p>
+<h2 id="截图来源"><a class="header" href="#截图来源">截图来源</a></h2>
+<p><code>src/images/</code> 中的截图均来自同一快照的 <code>wiki/File/</code>，保留了上游文件名：</p>
+<ul>
+<li>第 1 章：<code>FreeCAD_022_example.png</code></li>
+<li>第 3、4、5 章：<code>FreeCAD_022_Start.png</code>、<code>FreeCAD_022_Interface.png</code>、<code>FreeCAD_022_Cube.png</code>、<code>FreeCAD_022_ParametricDesignDependGraph.png</code></li>
+<li>第 6 章：<code>FreeCAD_Exercise1_*.png</code>（目标图、各草图状态、拉伸、阵列、挖槽与最终成品）</li>
+</ul>
+<p>截图中的软件界面、图标和模型示例仍归 FreeCAD 项目及其贡献者所有。</p>
+<h2 id="改写范围与版本说明"><a class="header" href="#改写范围与版本说明">改写范围与版本说明</a></h2>
+<p>本书不是逐句对照译本。翻译时对页面做了以下编辑：</p>
+<ul>
+<li>按“认识与配置 → 界面与空间 → 建模实践 → 脚本扩展”的学习顺序重新编排；</li>
+<li>合并重复介绍，删除导航框、翻译标记、页面维护提示和冗长的“另请参阅”列表；</li>
+<li>把 wiki 链接改成文字说明；对于仍值得查阅的外部资料，保留为普通 Markdown 链接；</li>
+<li>保留正文中的尺寸、命令名、属性名、代码和操作先后关系，不添加未经原文或界面支持的结论；</li>
+<li>对明显随版本变化的内容采用概括说法，例如不把某个 Windows 最低版本写死，并提醒界面和翻译可能变动。</li>
+</ul>
+<p>原手册以 FreeCAD 1.0 为主要写作对象，页面还在持续更新。本书的英文快照晚于 1.0，界面截图里也可能出现不同开发阶段的界面。遇到差异时，以你所用版本的菜单、命令英文名和实际行为为准。</p>
+<h2 id="许可与署名"><a class="header" href="#许可与署名">许可与署名</a></h2>
+<p>原文版权归 FreeCAD 文档社区及相应作者所有。上游的许可说明有两处需要一起保留：</p>
+<ul>
+<li><a href="https://wiki.freecad.org/License">License</a> 页面把 wiki 文档和网站标为 <strong>Creative Commons Attribution 3.0（CC BY 3.0）</strong>；</li>
+<li><a href="https://wiki.freecad.org/Manual:Introduction">Manual:Introduction</a> 页面把手册内容标为 <strong>Creative Commons Attribution 4.0（CC BY 4.0）</strong>。</li>
+</ul>
+<p>这两处都要求署名。本书的中文改写、章节结构和新增的编辑性说明按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 提供；原文与图片仍按各自的上游许可使用。再分发本书时，请保留本页、原文来源链接和许可说明。</p>
+<p>FreeCAD 的应用程序源码使用 LGPL；本书只是在说明中引用其公开的 Python 接口示例，不改变应用源码或相关组件的许可。</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

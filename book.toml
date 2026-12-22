@@ -1,0 +1,21 @@
+[book]
+title = "FreeCAD 入门与参数化建模"
+authors = ["FreeCAD 文档社区（原文）", "中文改写本"]
+description = "依据 FreeCAD-Documentation-Project 的英文原文改写的中文入门书，覆盖界面、草图、参数化建模与 Python 脚本。"
+language = "zh-CN"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/custom.css"]
+no-section-label = true
+
+[output.html.search]
+enable = true
+heading-split-level = 3
+limit-results = 30
